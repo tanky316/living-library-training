@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>真人圖書館大學生訓練課程</title>
+<style>
+  :root {
+    --primary: #2E7D6E;
+    --primary-light: #4CAF9E;
+    --primary-dark: #1B5E50;
+    --accent: #F5A623;
+    --accent-light: #FFD180;
+    --bg: #F7F9F8;
+    --card-bg: #FFFFFF;
+    --text: #1A2E2A;
+    --text-muted: #5A7A74;
+    --border: #D4E8E3;
+    --success: #4CAF50;
+    --warning: #FF9800;
+    --error: #F44336;
+    --radius: 12px;
+    --shadow: 0 4px 20px rgba(46,125,110,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .app-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .app-header .logo { font-size: 24px; }
+  .app-header h1 { font-size: 17px; font-weight: 600; letter-spacing: 0.5px; }
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.2);
+    border-radius: 99px;
+    height: 6px;
+    width: 100%;
+    margin-top: 8px;
+  }
+  .progress-bar {
+    background: var(--accent-light);
+    height: 6px;
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+  .progress-label {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-top: 4px;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+  }
+  .screen { display: none; animation: fadeIn 0.4s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* Cards */
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card h2 { font-size: 22px; color: var(--primary-dark); margin-bottom: 8px; }
+  .card h3 { font-size: 18px; color: var(--primary); margin-bottom: 12px; }
+  .card p { color: var(--text-muted); margin-bottom: 12px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* Welcome screen */
+  .welcome-hero {
+    text-align: center;
+    padding: 40px 20px 32px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+    border-radius: var(--radius);
+    color: white;
+    margin-bottom: 20px;
+  }
+  .welcome-hero .hero-icon { font-size: 56px; margin-bottom: 12px; }
+  .welcome-hero h2 { font-size: 26px; margin-bottom: 10px; }
+  .welcome-hero p { opacity: 0.9; font-size: 15px; }
+  .steps-list { list-style: none; counter-reset: step; }
+  .steps-list li {
+    counter-increment: step;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .steps-list li:last-child { border-bottom: none; }
+  .steps-list li::before {
+    content: counter(step);
+    background: var(--primary);
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .steps-list li .step-info strong { display: block; color: var(--text); }
+  .steps-list li .step-info span { font-size: 13px; color: var(--text-muted); }
+
+  /* Form */
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); font-size: 15px; }
+  .form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px;
+    color: var(--text);
+    background: white;
+    transition: border-color 0.2s;
+    font-family: inherit;
+  }
+  .form-group input:focus { outline: none; border-color: var(--primary); }
+  .form-group .hint { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .form-error { color: var(--error); font-size: 13px; margin-top: 4px; display: none; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    font-family: inherit;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+    width: 100%;
+    margin-top: 8px;
+  }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(46,125,110,0.3); }
+  .btn-primary:active { transform: none; }
+  .btn-secondary {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+  }
+  .btn-secondary:hover { background: var(--primary); color: white; }
+  .btn-accent { background: var(--accent); color: white; }
+  .btn-accent:hover { background: #E09614; }
+  .btn-sm { padding: 10px 20px; font-size: 14px; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+  /* Module navigation */
+  .module-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .module-tab {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 500;
+    background: white;
+    border: 2px solid var(--border);
+    color: var(--text-muted);
+    cursor: default;
+  }
+  .module-tab.active { background: var(--primary); border-color: var(--primary); color: white; }
+  .module-tab.done { background: var(--primary-light); border-color: var(--primary-light); color: white; }
+
+  /* Content slides */
+  .slide-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .slide-counter { font-size: 14px; color: var(--text-muted); }
+  .concept-chip {
+    display: inline-block;
+    background: #E8F5F1;
+    color: var(--primary-dark);
+    border-radius: 99px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 4px 4px 4px 0;
+  }
+  .info-box {
+    background: #EAF4FF;
+    border-left: 4px solid #4A90D9;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    margin: 16px 0;
+    font-size: 15px;
+  }
+  .tip-box {
+    background: #FFF8E7;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    margin: 16px 0;
+    font-size: 15px;
+  }
+  .warn-box {
+    background: #FFEEEE;
+    border-left: 4px solid var(--error);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    margin: 16px 0;
+    font-size: 15px;
+  }
+
+  /* Scenario */
+  .scenario-chat {
+    background: #F0F4F3;
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 16px 0;
+  }
+  .chat-bubble {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    animation: fadeIn 0.3s ease;
+  }
+  .chat-bubble.user { flex-direction: row-reverse; }
+  .chat-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    background: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .chat-content {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .chat-bubble:not(.user) .chat-content { background: white; border-bottom-left-radius: 4px; }
+  .chat-bubble.user .chat-content { background: var(--primary); color: white; border-bottom-right-radius: 4px; }
+  .chat-name { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+  .chat-bubble.user .chat-name { text-align: right; }
+  .scenario-choices { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .choice-btn {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 14px;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    line-height: 1.5;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--primary); background: #F0FAF8; transform: translateX(2px); }
+  .choice-btn.selected-good { border-color: var(--success); background: #F0FFF0; }
+  .choice-btn.selected-ok { border-color: var(--accent); background: #FFFBF0; }
+  .choice-btn.selected-bad { border-color: var(--error); background: #FFF0F0; }
+  .choice-btn:disabled { cursor: default; }
+  .feedback-box {
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-size: 14px;
+    animation: fadeIn 0.3s ease;
+  }
+  .feedback-box.good { background: #E8F5E9; border-left: 4px solid var(--success); }
+  .feedback-box.ok { background: #FFF8E7; border-left: 4px solid var(--accent); }
+  .feedback-box.bad { background: #FFEBEE; border-left: 4px solid var(--error); }
+  .feedback-icon { font-size: 18px; margin-right: 6px; }
+
+  /* Quiz */
+  .quiz-question {
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .quiz-question .q-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .quiz-question .q-text { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-option {
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 15px;
+    background: white;
+    font-family: inherit;
+    text-align: left;
+  }
+  .quiz-option:hover:not(.answered) { border-color: var(--primary); background: #F0FAF8; }
+  .quiz-option.correct { border-color: var(--success) !important; background: #E8F5E9 !important; }
+  .quiz-option.wrong { border-color: var(--error) !important; background: #FFEBEE !important; }
+  .quiz-option.reveal-correct { border-color: var(--success); background: #E8F5E9; }
+  .quiz-option.answered { cursor: default; }
+  .quiz-result {
+    text-align: center;
+    padding: 24px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-top: 16px;
+  }
+  .quiz-result .score-big { font-size: 48px; font-weight: 800; color: var(--primary); }
+  .quiz-result .score-label { color: var(--text-muted); font-size: 15px; margin-top: 4px; }
+  .quiz-result .pass-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 18px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .quiz-result .pass-badge.pass { background: #E8F5E9; color: var(--success); }
+  .quiz-result .pass-badge.fail { background: #FFEBEE; color: var(--error); }
+
+  /* Section title */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .section-title .icon-circle {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .section-title h2 { font-size: 20px; color: var(--primary-dark); }
+  .section-title p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Survey placeholder */
+  .survey-placeholder {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 2px dashed var(--border);
+  }
+  .survey-placeholder .ph-icon { font-size: 48px; margin-bottom: 12px; }
+  .survey-placeholder h3 { color: var(--text-muted); font-size: 18px; margin-bottom: 8px; }
+  .survey-placeholder p { color: var(--text-muted); font-size: 14px; }
+
+  /* Completion */
+  .completion-hero {
+    text-align: center;
+    padding: 48px 24px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+    border-radius: var(--radius);
+    color: white;
+    margin-bottom: 20px;
+  }
+  .completion-hero .done-icon { font-size: 64px; margin-bottom: 16px; }
+  .completion-hero h2 { font-size: 28px; margin-bottom: 10px; }
+  .completion-hero p { opacity: 0.9; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+  .stat-cell { text-align: center; padding: 16px 8px; background: rgba(255,255,255,0.15); border-radius: 10px; }
+  .stat-cell .stat-num { font-size: 28px; font-weight: 800; }
+  .stat-cell .stat-name { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: #333; color: white;
+    padding: 12px 24px; border-radius: 99px;
+    font-size: 14px; font-weight: 500;
+    z-index: 999; pointer-events: none;
+    opacity: 0; transition: opacity 0.3s;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+
+  /* Loading */
+  .loading-overlay {
+    position: fixed; inset: 0;
+    background: rgba(255,255,255,0.9);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+    z-index: 200;
+    display: none;
+  }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 4px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 480px) {
+    .container { padding: 20px 12px 60px; }
+    .card { padding: 20px 16px; }
+    .stat-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-cell .stat-num { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="logo">📚</div>
+  <div style="flex:1;">
+    <h1>真人圖書館 · 大學生訓練課程</h1>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="globalProgress" style="width:0%"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">準備開始</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===== SCREEN 0: WELCOME ===== -->
+  <div class="screen active" id="screen-welcome">
+    <div class="welcome-hero">
+      <div class="hero-icon">🤝</div>
+      <h2>歡迎加入真人圖書館</h2>
+      <p>青銀共融 · 跨世代對話志工訓練</p>
+    </div>
+    <div class="card">
+      <h3>課程說明</h3>
+      <p>在這個訓練課程中，你將學習如何成為一位優秀的對話引導者，協助大學生與長者建立真誠、有意義的對話連結。</p>
+      <ul class="steps-list">
+        <li><div class="step-info"><strong>填寫基本資料</strong><span>姓名與電子郵件，用於記錄學習歷程</span></div></li>
+        <li><div class="step-info"><strong>完成三個訓練模組</strong><span>積極傾聽 · 同理心 · 跨世代溝通</span></div></li>
+        <li><div class="step-info"><strong>通過情境對話練習</strong><span>在模擬情境中實際運用所學技巧</span></div></li>
+        <li><div class="step-info"><strong>完成最終考核</strong><span>選擇題測驗，確認學習成效</span></div></li>
+        <li><div class="step-info"><strong>填寫後測問卷</strong><span>幫助研究團隊了解訓練成效</span></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <p style="font-size:14px; color:var(--text-muted);">⏱ 預計完成時間：<strong>40–60 分鐘</strong></p>
+      <p style="font-size:14px; color:var(--text-muted); margin-top:8px;">📋 請確保你已在報名時完成前測問卷，才能開始本課程。</p>
+    </div>
+    <button class="btn btn-primary" onclick="goTo('screen-info')">開始訓練 →</button>
+  </div>
+
+  <!-- ===== SCREEN 1: BASIC INFO ===== -->
+  <div class="screen" id="screen-info">
+    <div class="section-title">
+      <div class="icon-circle">📝</div>
+      <div><h2>填寫基本資料</h2><p>用於記錄你的學習歷程與配對前後測</p></div>
+    </div>
+    <div class="card">
+      <div class="form-group">
+        <label for="inputName">姓名 <span style="color:var(--error)">*</span></label>
+        <input type="text" id="inputName" placeholder="請輸入你的真實姓名" autocomplete="name">
+        <div class="form-error" id="errName">請輸入姓名</div>
+      </div>
+      <div class="form-group">
+        <label for="inputEmail">電子郵件 <span style="color:var(--error)">*</span></label>
+        <input type="email" id="inputEmail" placeholder="請輸入常用 Email" autocomplete="email">
+        <div class="hint">此 Email 將用於配對你的前後測資料，請確保與報名時填寫的相同</div>
+        <div class="form-error" id="errEmail">請輸入有效的 Email 地址</div>
+      </div>
+      <button class="btn btn-primary" onclick="submitInfo()">確認，開始第一個模組 →</button>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 2: MODULE 1 — 積極傾聽 ===== -->
+  <div class="screen" id="screen-m1-content">
+    <div class="module-tabs" id="moduleTabs1">
+      <div class="module-tab active">模組一</div>
+      <div class="module-tab">模組二</div>
+      <div class="module-tab">模組三</div>
+    </div>
+    <div class="section-title">
+      <div class="icon-circle">👂</div>
+      <div><h2>積極傾聽</h2><p>Active Listening</p></div>
+    </div>
+    <div id="m1-slides"></div>
+    <div class="slide-nav">
+      <button class="btn btn-secondary btn-sm" id="m1-prev" onclick="changeSlide('m1',-1)">← 上一頁</button>
+      <span class="slide-counter" id="m1-counter"></span>
+      <button class="btn btn-primary btn-sm" id="m1-next" onclick="changeSlide('m1',1)">下一頁 →</button>
+    </div>
+  </div>
+
+  <!-- MODULE 1 SCENARIO -->
+  <div class="screen" id="screen-m1-scenario">
+    <div class="section-title">
+      <div class="icon-circle">🎭</div>
+      <div><h2>情境對話練習</h2><p>模組一：積極傾聽</p></div>
+    </div>
+    <div class="card">
+      <div class="info-box">🎬 <strong>情境說明：</strong>你正在擔任真人圖書館的引導志工，陳爺爺開始分享他年輕時務農的故事，你要如何回應？</div>
+      <div class="scenario-chat" id="m1-chat"></div>
+      <div class="scenario-choices" id="m1-choices"></div>
+      <div id="m1-feedback" style="margin-top:12px;"></div>
+    </div>
+    <div id="m1-scenario-next" style="display:none; margin-top:8px;">
+      <button class="btn btn-primary" onclick="goTo('screen-m1-quiz')">完成練習，進入小測驗 →</button>
+    </div>
+  </div>
+
+  <!-- MODULE 1 QUIZ -->
+  <div class="screen" id="screen-m1-quiz">
+    <div class="section-title">
+      <div class="icon-circle">✏️</div>
+      <div><h2>模組一小測驗</h2><p>積極傾聽 — 共 3 題</p></div>
+    </div>
+    <div id="m1-quiz-container"></div>
+    <div id="m1-quiz-result" style="display:none;"></div>
+    <div id="m1-quiz-next" style="display:none; margin-top:8px;">
+      <button class="btn btn-primary" onclick="goTo('screen-m2-content')">進入下一模組 →</button>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: MODULE 2 — 同理心 ===== -->
+  <div class="screen" id="screen-m2-content">
+    <div class="module-tabs" id="moduleTabs2">
+      <div class="module-tab done">模組一 ✓</div>
+      <div class="module-tab active">模組二</div>
+      <div class="module-tab">模組三</div>
+    </div>
+    <div class="section-title">
+      <div class="icon-circle">💚</div>
+      <div><h2>同理心</h2><p>Empathy</p></div>
+    </div>
+    <div id="m2-slides"></div>
+    <div class="slide-nav">
+      <button class="btn btn-secondary btn-sm" id="m2-prev" onclick="changeSlide('m2',-1)">← 上一頁</button>
+      <span class="slide-counter" id="m2-counter"></span>
+      <button class="btn btn-primary btn-sm" id="m2-next" onclick="changeSlide('m2',1)">下一頁 →</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-m2-scenario">
+    <div class="section-title">
+      <div class="icon-circle">🎭</div>
+      <div><h2>情境對話練習</h2><p>模組二：同理心</p></div>
+    </div>
+    <div class="card">
+      <div class="info-box">🎬 <strong>情境說明：</strong>李奶奶談到她的孩子很少回家探望，語氣中帶著明顯的落寞，你要如何回應？</div>
+      <div class="scenario-chat" id="m2-chat"></div>
+      <div class="scenario-choices" id="m2-choices"></div>
+      <div id="m2-feedback" style="margin-top:12px;"></div>
+    </div>
+    <div id="m2-scenario-next" style="display:none; margin-top:8px;">
+      <button class="btn btn-primary" onclick="goTo('screen-m2-quiz')">完成練習，進入小測驗 →</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-m2-quiz">
+    <div class="section-title">
+      <div class="icon-circle">✏️</div>
+      <div><h2>模組二小測驗</h2><p>同理心 — 共 3 題</p></div>
+    </div>
+    <div id="m2-quiz-container"></div>
+    <div id="m2-quiz-result" style="display:none;"></div>
+    <div id="m2-quiz-next" style="display:none; margin-top:8px;">
+      <button class="btn btn-primary" onclick="goTo('screen-m3-content')">進入下一模組 →</button>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: MODULE 3 — 跨世代溝通 ===== -->
+  <div class="screen" id="screen-m3-content">
+    <div class="module-tabs" id="moduleTabs3">
+      <div class="module-tab done">模組一 ✓</div>
+      <div class="module-tab done">模組二 ✓</div>
+      <div class="module-tab active">模組三</div>
+    </div>
+    <div class="section-title">
+      <div class="icon-circle">🌉</div>
+      <div><h2>跨世代溝通</h2><p>Intergenerational Communication</p></div>
+    </div>
+    <div id="m3-slides"></div>
+    <div class="slide-nav">
+      <button class="btn btn-secondary btn-sm" id="m3-prev" onclick="changeSlide('m3',-1)">← 上一頁</button>
+      <span class="slide-counter" id="m3-counter"></span>
+      <button class="btn btn-primary btn-sm" id="m3-next" onclick="changeSlide('m3',1)">下一頁 →</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-m3-scenario">
+    <div class="section-title">
+      <div class="icon-circle">🎭</div>
+      <div><h2>情境對話練習</h2><p>模組三：跨世代溝通</p></div>
+    </div>
+    <div class="card">
+      <div class="info-box">🎬 <strong>情境說明：</strong>王爺爺對現在年輕人常常看手機感到不解，並開始表達不滿，你要如何化解並引導對話？</div>
+      <div class="scenario-chat" id="m3-chat"></div>
+      <div class="scenario-choices" id="m3-choices"></div>
+      <div id="m3-feedback" style="margin-top:12px;"></div>
+    </div>
+    <div id="m3-scenario-next" style="display:none; margin-top:8px;">
+      <button class="btn btn-primary" onclick="goTo('screen-m3-quiz')">完成練習，進入小測驗 →</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-m3-quiz">
+    <div class="section-title">
+      <div class="icon-circle">✏️</div>
+      <div><h2>模組三小測驗</h2><p>跨世代溝通 — 共 3 題</p></div>
+    </div>
+    <div id="m3-quiz-container"></div>
+    <div id="m3-quiz-result" style="display:none;"></div>
+    <div id="m3-quiz-next" style="display:none; margin-top:8px;">
+      <button class="btn btn-primary" onclick="goTo('screen-final-quiz')">進入最終考核 →</button>
+    </div>
+  </div>
+
+  <!-- ===== FINAL QUIZ ===== -->
+  <div class="screen" id="screen-final-quiz">
+    <div class="section-title">
+      <div class="icon-circle">🏆</div>
+      <div><h2>最終考核</h2><p>綜合測驗 — 共 10 題，70 分以上通過</p></div>
+    </div>
+    <div class="card" style="background:#FFF8E7; border-color:var(--accent);">
+      <p>⚠️ 此考核將測驗你在三個模組中的學習成果，請仔細閱讀每一題後再作答。</p>
+    </div>
+    <div id="final-quiz-container"></div>
+    <div id="final-quiz-result" style="display:none;"></div>
+    <div id="final-quiz-next" style="display:none; margin-top:8px;">
+      <button class="btn btn-primary" onclick="goTo('screen-survey')">進入後測問卷 →</button>
+    </div>
+  </div>
+
+  <!-- ===== SURVEY (PLACEHOLDER) ===== -->
+  <div class="screen" id="screen-survey">
+    <div class="section-title">
+      <div class="icon-circle">📋</div>
+      <div><h2>後測問卷</h2><p>請填寫以下問卷，幫助研究團隊了解訓練成效</p></div>
+    </div>
+    <div id="survey-container">
+      <!-- 量表題目將在此填入 -->
+      <div class="survey-placeholder">
+        <div class="ph-icon">📝</div>
+        <h3>問卷即將上線</h3>
+        <p>量表正在編製中，完成後將在此顯示。</p>
+      </div>
+    </div>
+    <div style="margin-top:16px;">
+      <button class="btn btn-primary" onclick="submitSurveyAndComplete()">提交並完成課程 →</button>
+    </div>
+  </div>
+
+  <!-- ===== COMPLETION ===== -->
+  <div class="screen" id="screen-complete">
+    <div class="completion-hero">
+      <div class="done-icon">🎉</div>
+      <h2>訓練完成！</h2>
+      <p>恭喜你完成真人圖書館志工訓練課程</p>
+      <div class="stat-grid" id="completionStats">
+        <div class="stat-cell"><div class="stat-num" id="statScore">-</div><div class="stat-name">最終考核</div></div>
+        <div class="stat-cell"><div class="stat-num">3</div><div class="stat-name">完成模組</div></div>
+        <div class="stat-cell"><div class="stat-num">3</div><div class="stat-name">情境練習</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>接下來的步驟</h3>
+      <ul class="steps-list">
+        <li><div class="step-info"><strong>等待活動通知</strong><span>主辦單位將聯繫你確認活動時間與地點</span></div></li>
+        <li><div class="step-info"><strong>複習今日所學</strong><span>積極傾聽、同理心、跨世代溝通技巧</span></div></li>
+        <li><div class="step-info"><strong>保持開放的心</strong><span>每位長者都有獨一無二的生命故事</span></div></li>
+      </ul>
+    </div>
+    <div class="card" style="text-align:center;">
+      <p style="font-size:14px; color:var(--text-muted);">如有任何疑問，請聯繫活動主辦單位</p>
+    </div>
+  </div>
+
+</div><!-- end .container -->
+
+<div class="toast" id="toast"></div>
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div style="color:var(--text-muted); font-size:14px;">儲存中，請稍候...</div>
+</div>
+
+<script>
+// ============================================================
+// CONFIGURATION — 請在部署後填入 Google Apps Script 網址
+// ============================================================
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbxZTqKuiFxKEU_o4yYlWp8dbpfB4Z7ySHOOiUIhYHBMXqvjST5DuBEsF950OkxtGt8/exec';
+
+// ============================================================
+// STATE
+// ============================================================
+const state = {
+  name: '',
+  email: '',
+  startTime: null,
+  m1Score: 0, m2Score: 0, m3Score: 0,
+  finalScore: 0,
+  scenarioScores: { m1: 0, m2: 0, m3: 0 },
+  currentSlides: { m1: 0, m2: 0, m3: 0 },
+  scenarioStep: { m1: 0, m2: 0, m3: 0 },
+  scenarioDone: { m1: false, m2: false, m3: false },
+  quizAnswers: { m1: [], m2: [], m3: [], final: [] },
+};
+
+const SCREENS = [
+  'screen-welcome', 'screen-info',
+  'screen-m1-content', 'screen-m1-scenario', 'screen-m1-quiz',
+  'screen-m2-content', 'screen-m2-scenario', 'screen-m2-quiz',
+  'screen-m3-content', 'screen-m3-scenario', 'screen-m3-quiz',
+  'screen-final-quiz', 'screen-survey', 'screen-complete'
+];
+
+// ============================================================
+// CONTENT DATA
+// ============================================================
+
+const MODULE_SLIDES = {
+  m1: [
+    {
+      title: '什麼是積極傾聽？',
+      content: `<p>積極傾聽（Active Listening）不只是「聽見」對方說的話，而是<strong>全身心投入</strong>在聆聽的過程中，讓對方感受到被重視與被理解。</p>
+      <div class="info-box">💡 研究顯示，人們在感覺被真正傾聽時，更願意開放地分享自己的故事和內心想法。</div>
+      <p>在真人圖書館中，積極傾聽是建立跨世代信任的第一步。</p>`
+    },
+    {
+      title: '積極傾聽的四大要素',
+      content: `<p>以下四個要素共同構成積極傾聽的核心：</p>
+      <div style="margin: 16px 0;">
+        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;">
+          <span style="font-size:24px;">👁️</span>
+          <div><strong>全神貫注</strong><br><span style="color:var(--text-muted);font-size:14px;">放下手機與雜念，眼神保持接觸，用身體語言表達你在聽</span></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;">
+          <span style="font-size:24px;">🔄</span>
+          <div><strong>反映與摘要</strong><br><span style="color:var(--text-muted);font-size:14px;">用自己的話重述對方說的內容，確認理解是否正確</span></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;">
+          <span style="font-size:24px;">🚫</span>
+          <div><strong>不打斷、不評判</strong><br><span style="color:var(--text-muted);font-size:14px;">讓對方完整表達，避免急著給建議或分享自己的看法</span></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="font-size:24px;">❓</span>
+          <div><strong>適時提問</strong><br><span style="color:var(--text-muted);font-size:14px;">用開放式問題引導對方深入分享（例如：「那時候你有什麼感受？」）</span></div>
+        </div>
+      </div>`
+    },
+    {
+      title: '常見的傾聽障礙',
+      content: `<p>即使想好好傾聽，我們也常不自覺地落入以下陷阱：</p>
+      <div class="warn-box">❌ <strong>急著給建議</strong>：「你應該這樣做⋯⋯」— 讓對方感覺沒被理解</div>
+      <div class="warn-box">❌ <strong>轉移話題到自己</strong>：「我也有類似的經歷，我那時候⋯⋯」— 奪走對方表達的空間</div>
+      <div class="warn-box">❌ <strong>假裝在聽</strong>：眼神游移、回應只有「嗯嗯」— 對方感受得到你的不專注</div>
+      <div class="tip-box">✅ <strong>改善方法</strong>：先深呼吸，提醒自己「現在的任務是理解對方，不是解決問題」</div>`
+    },
+    {
+      title: '反映技巧練習',
+      content: `<p>「<strong>反映</strong>」是積極傾聽中最重要的技巧之一。方法是用稍微不同的話重述對方說的內容。</p>
+      <div class="info-box">
+        <strong>長者說：</strong>「以前種田很辛苦，天還沒亮就要起床，但大家都這樣，也就習慣了。」<br><br>
+        <strong>好的反映：</strong>「所以那個時代大家都很早起，雖然辛苦，但也是一種大家共同的生活方式？」<br><br>
+        <strong>不好的反映：</strong>「哇，這樣很辛苦耶。現在農業都機械化了，輕鬆很多。」（轉移了話題）
+      </div>
+      <p>反映的目的不是重複，而是讓對方感覺「你真的聽懂了我說的」。</p>`
+    }
+  ],
+  m2: [
+    {
+      title: '同理心是什麼？',
+      content: `<p>同理心（Empathy）是<strong>設身處地理解他人感受</strong>的能力，不是替對方感到難過（那是同情心），而是進入對方的情感世界，感受「如果是我，在那個處境下，會有什麼感受」。</p>
+      <div class="info-box">💡 同理心 ≠ 同情心<br>同情心：「你好可憐。」（從外部觀看）<br>同理心：「我能理解那種感受有多難受。」（進入對方的世界）</div>`
+    },
+    {
+      title: '同理心的三個層次',
+      content: `<div style="margin:8px 0;">
+        <div style="background:#E8F5F1;border-radius:10px;padding:16px;margin-bottom:12px;">
+          <strong style="color:var(--primary-dark);">① 認知同理</strong>
+          <p style="font-size:14px;margin-top:6px;color:var(--text-muted);">理解對方的想法與觀點。「我知道你在想什麼，或你為什麼這樣想。」</p>
+        </div>
+        <div style="background:#E3F2FD;border-radius:10px;padding:16px;margin-bottom:12px;">
+          <strong style="color:#1565C0;">② 情感同理</strong>
+          <p style="font-size:14px;margin-top:6px;color:var(--text-muted);">感受對方的情緒，讓自己也略微體驗到那種感受。</p>
+        </div>
+        <div style="background:#FFF3E0;border-radius:10px;padding:16px;">
+          <strong style="color:#E65100;">③ 同理行動</strong>
+          <p style="font-size:14px;margin-top:6px;color:var(--text-muted);">基於理解，用行動或語言回應，讓對方感到被支持。</p>
+        </div>
+      </div>
+      <p>在真人圖書館的對話中，三個層次都很重要，但<strong>情感同理</strong>往往是建立深度連結的關鍵。</p>`
+    },
+    {
+      title: '同理心回應的公式',
+      content: `<p>當長者分享情緒性的內容時，可以使用以下回應架構：</p>
+      <div class="info-box" style="font-size:16px;line-height:2;">
+        「<strong>你感到⋯⋯（情緒詞彙）</strong>，是因為⋯⋯（對方的處境/原因）。」
+      </div>
+      <div style="margin:16px 0;">
+        <p><strong>範例：</strong><br>長者說：「孩子們都在外地工作，過年也不一定回來。」</p>
+        <div class="tip-box">✅ 同理回應：「你感到有些寂寞和失落，因為家人聚在一起的時光變少了。」</div>
+        <div class="warn-box">❌ 避免：「現在年輕人都這樣，你要理解他們也很忙。」（急著解釋，忽略了情緒）</div>
+      </div>`
+    },
+    {
+      title: '辨識情緒的練習',
+      content: `<p>同理心的第一步是<strong>準確辨識對方的情緒</strong>。長者有時不會直接說出情緒，需要從言語和語氣中感受。</p>
+      <div class="info-box">
+        <strong>常見情緒詞彙（可練習使用）：</strong><br><br>
+        <span class="concept-chip">寂寞</span>
+        <span class="concept-chip">驕傲</span>
+        <span class="concept-chip">懷念</span>
+        <span class="concept-chip">遺憾</span>
+        <span class="concept-chip">欣慰</span>
+        <span class="concept-chip">擔憂</span>
+        <span class="concept-chip">感激</span>
+        <span class="concept-chip">失落</span>
+        <span class="concept-chip">喜悅</span>
+        <span class="concept-chip">不安</span>
+      </div>
+      <div class="tip-box">💡 <strong>技巧</strong>：不確定情緒時，可以開放式地問：「你剛才說的，聽起來讓你有些⋯⋯可以多說說你當時的感受嗎？」</div>`
+    }
+  ],
+  m3: [
+    {
+      title: '跨世代溝通的挑戰',
+      content: `<p>大學生與長者之間，往往存在幾十年的時代差距，這造成了許多溝通上的挑戰：</p>
+      <div style="margin:16px 0;">
+        <div class="warn-box">📱 <strong>科技與媒體習慣不同</strong>：一方熟悉滑手機，一方習慣面對面交流</div>
+        <div class="warn-box">🗣️ <strong>用語與參考框架不同</strong>：同一個詞在不同世代可能有完全不同的含意</div>
+        <div class="warn-box">🌍 <strong>生活經驗的巨大差距</strong>：戒嚴、務農、物資匱乏⋯⋯對現代學生而言十分陌生</div>
+      </div>
+      <p>但這些差距，同時也是跨世代對話最珍貴的地方——因為不同，才有學習的空間。</p>`
+    },
+    {
+      title: '跨世代溝通的核心態度',
+      content: `<div style="margin:8px 0;">
+        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;">
+          <span style="font-size:28px;">🔍</span>
+          <div><strong>好奇心，而非評判</strong><br><span style="color:var(--text-muted);font-size:14px;">把長者的想法和習慣視為「值得探索的不同」，而不是「錯誤」或「過時」</span></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;">
+          <span style="font-size:28px;">🤝</span>
+          <div><strong>尊重，而非說教</strong><br><span style="color:var(--text-muted);font-size:14px;">長者有豐富的生命閱歷，即使想法不同，也值得被尊重</span></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="font-size:28px;">🌱</span>
+          <div><strong>開放，而非防衛</strong><br><span style="color:var(--text-muted);font-size:14px;">允許自己被對方的觀點影響，這正是跨世代對話的意義所在</span></div>
+        </div>
+      </div>`
+    },
+    {
+      title: '找到共同語言的技巧',
+      content: `<p>即使生活經驗差異很大，我們仍可以找到共同的情感基礎：</p>
+      <div class="tip-box">💡 <strong>從普世情感切入</strong>：愛與被愛、努力與成就、失去與懷念——這些跨越時代</div>
+      <div class="tip-box">💡 <strong>詢問「那時候的感受」</strong>：不問事件細節，而問當時的心情，更容易產生共鳴</div>
+      <div class="tip-box">💡 <strong>分享自己的類比經驗</strong>：「我也有過努力卻不被理解的時候⋯⋯」讓對方感覺不孤單</div>
+      <div class="info-box">🎯 目標不是消除差異，而是在差異中找到<strong>相互理解的橋樑</strong>。</div>`
+    },
+    {
+      title: '當對話陷入僵局時',
+      content: `<p>有時長者可能對年輕人的生活方式有成見，或開始說教，這時可以：</p>
+      <div style="margin:16px 0;">
+        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;">
+          <strong style="color:var(--primary);font-size:18px;">1.</strong>
+          <div><strong>先接納，再引導</strong><br><span style="font-size:14px;color:var(--text-muted);">「您說的我聽到了，我想更了解您當時為什麼會這麼想⋯⋯」</span></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;">
+          <strong style="color:var(--primary);font-size:18px;">2.</strong>
+          <div><strong>用問題轉換焦點</strong><br><span style="font-size:14px;color:var(--text-muted);">「在您那個年代，年輕人是怎麼面對這種事的呢？」</span></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <strong style="color:var(--primary);font-size:18px;">3.</strong>
+          <div><strong>回到對方的故事</strong><br><span style="font-size:14px;color:var(--text-muted);">把注意力引回長者自己的經歷，而不是對現代生活的評論</span></div>
+        </div>
+      </div>
+      <div class="tip-box">✅ 記住：你的角色是引導對話，不是辯論或說服。</div>`
+    }
+  ]
+};
+
+const SCENARIOS = {
+  m1: {
+    setup: [
+      { speaker: '陳爺爺', avatar: '👴', text: '我年輕的時候啊，每天天還沒亮就要去田裡，插秧、除草⋯⋯現在的年輕人哪裡知道這種辛苦。' }
+    ],
+    choices: [
+      { text: '哦，是喔。（點點頭）那後來您有繼續務農嗎？', quality: 'good', feedback: '很好！你用簡短的回應表示你在聽，並用開放式問題鼓勵他繼續分享，沒有打斷或評判。' },
+      { text: '您說得對，現在年輕人真的太享福了，都不知道農業有多辛苦。', quality: 'ok', feedback: '你的回應表現了同意，但轉移到了對現代年輕人的評論，反而讓對話離開了爺爺的故事。試著把焦點放回他的經歷上。' },
+      { text: '現在農業都機械化了，您知道嗎？其實效率高很多！', quality: 'bad', feedback: '這個回應立刻轉移到自己的知識分享，完全忽略了爺爺想表達的情感。積極傾聽的重點是讓對方感覺被聽見，而不是展示自己的知識。' },
+    ],
+    followup: '那時候最辛苦的是什麼？',
+    followupResponses: [
+      { text: '最辛苦的就是沒得休息⋯⋯但那時候大家都這樣，反而有種革命情感。你們現在⋯⋯還有這種感覺嗎？', speaker: '陳爺爺', avatar: '👴' }
+    ]
+  },
+  m2: {
+    setup: [
+      { speaker: '李奶奶', avatar: '👵', text: '我的孩子們都在外地工作，已經半年多沒回來了⋯⋯過年也說不確定⋯⋯' }
+    ],
+    choices: [
+      { text: '聽起來，您心裡有些寂寞和失落，很想念和孩子們在一起的時光。', quality: 'good', feedback: '非常好！你準確地辨識並反映了奶奶的情緒（寂寞、失落），讓她感覺被真正理解，而不是被說教或被安慰。' },
+      { text: '沒關係啊，現在有視訊可以聯絡，也很方便的！', quality: 'ok', feedback: '你想安慰奶奶，這個出發點是好的，但「沒關係」和「方便」讓人感覺你在否定她的情緒。先理解感受，再提建議會更好。' },
+      { text: '現在年輕人工作都很忙，他們也很辛苦的，您要體諒他們。', quality: 'bad', feedback: '這個回應站在孩子那邊替他們辯護，讓奶奶感覺自己的情緒不被接受，甚至被否定。同理心需要先進入對方的感受世界。' },
+    ],
+    followup: '謝謝你⋯⋯',
+    followupResponses: [
+      { text: '謝謝你理解我的感受⋯⋯其實我也知道他們忙，只是有時候還是會想到以前大家圍桌吃飯的樣子。', speaker: '李奶奶', avatar: '👵' }
+    ]
+  },
+  m3: {
+    setup: [
+      { speaker: '王爺爺', avatar: '👴', text: '你們年輕人啊，走路也在滑手機，吃飯也在滑⋯⋯這樣的人生有什麼意思！' }
+    ],
+    choices: [
+      { text: '您說得很有道理。其實手機對我們來說有時候也是一種壓力⋯⋯您年輕的時候，遇到壓力都怎麼排解呢？', quality: 'good', feedback: '很棒！你先接納爺爺的說法，沒有辯論，然後巧妙地把對話引回他的生命經驗，這正是跨世代溝通的精髓。' },
+      { text: '爺爺，手機其實很有用的！可以查資料、聯絡家人、看新聞⋯⋯', quality: 'ok', feedback: '你想解釋手機的好處，這是自然的反應，但對爺爺來說，這像是在反駁他。試著先接納他的觀點，再慢慢引導。' },
+      { text: '爺爺您說的沒錯，手機確實讓人際關係變淡了。', quality: 'bad', feedback: '雖然你沒有辯論，但全盤同意讓對話陷入僵局，也沒有引導爺爺分享他自己的故事。跨世代溝通需要找到共同語言，而不只是讓步。' },
+    ],
+    followup: '哦？壓力？',
+    followupResponses: [
+      { text: '我們那時候哪有什麼壓力啊⋯⋯就是去找朋友聊天，或者去田裡做做事，出出汗，就好了。其實我倒是很好奇，你們現在怎麼交朋友的？', speaker: '王爺爺', avatar: '👴' }
+    ]
+  }
+};
+
+const MODULE_QUIZZES = {
+  m1: [
+    {
+      q: '下列哪一個行為最符合「積極傾聽」的精神？',
+      options: ['一邊聽一邊準備自己的回答', '用開放式問題引導對方繼續分享', '快速給出解決問題的建議', '偶爾點頭，其餘時間思考別的事'],
+      answer: 1
+    },
+    {
+      q: '長者說：「那時候真的很苦，但也是美好的時光。」最好的「反映」回應是？',
+      options: ['現在生活已經好很多了，您很幸運。', '苦中帶甜的回憶，聽起來對您很珍貴？', '苦日子確實不好過，您辛苦了。', '那個年代大家都這樣，不是只有您。'],
+      answer: 1
+    },
+    {
+      q: '以下哪種行為是「傾聽障礙」？',
+      options: ['保持眼神接觸', '用自己的話重述對方說的內容', '在對方還沒說完時就分享自己的類似經歷', '適時點頭表示理解'],
+      answer: 2
+    }
+  ],
+  m2: [
+    {
+      q: '同理心與同情心最主要的區別是什麼？',
+      options: ['同理心是假裝理解，同情心是真的理解', '同理心是從對方的角度理解感受，同情心是從外部替對方感到難過', '同理心只適用於悲傷的情境', '兩者沒有區別，可以互換使用'],
+      answer: 1
+    },
+    {
+      q: '長者說：「我退休後覺得自己好像沒用了。」最具同理心的回應是？',
+      options: ['您退休就好好享福嘛，工作了那麼多年！', '您可以去學新技能，很多課程很有趣！', '您感到有些失落，因為工作曾是您很重要的一部分？', '這是很多退休人士的心情，很正常的。'],
+      answer: 2
+    },
+    {
+      q: '辨識情緒是同理心的第一步。以下哪個不是常用來描述長者可能有的情緒？',
+      options: ['懷念', '驕傲', '憤怒', '無聊'],
+      answer: 3
+    }
+  ],
+  m3: [
+    {
+      q: '在跨世代對話中，遇到長者說出你不同意的觀點時，最好的做法是？',
+      options: ['立刻反駁，讓對方知道正確觀點', '全盤同意，避免衝突', '先接納對方的說法，再以好奇心引導深入探討', '轉移話題，避開爭議'],
+      answer: 2
+    },
+    {
+      q: '以下哪個問題最有助於引發跨世代的深度對話？',
+      options: ['您覺得現在的年輕人怎麼樣？', '您那個年代，遇到困難時，心裡是什麼感受？', '您知道現在的手機有多好用嗎？', '您的孩子在哪裡工作？'],
+      answer: 1
+    },
+    {
+      q: '「在差異中找到相互理解的橋樑」，以下哪個方法最能達到這個目標？',
+      options: ['強調世代之間的不同，讓雙方更了解差異', '從普世的情感（如愛、失去、努力）切入，找到共鳴', '避免談論可能引起爭議的話題', '讓長者多說話，自己少表達'],
+      answer: 1
+    }
+  ]
+};
+
+const FINAL_QUIZ = [
+  {
+    q: '積極傾聽中「反映」技巧的主要目的是什麼？',
+    options: ['展示自己聽懂了對方說的事實', '讓對方感覺被真正聽見與理解', '總結談話內容以節省時間', '引導對方說出更多資訊'],
+    answer: 1
+  },
+  {
+    q: '與長者對話時，最不適當的行為是？',
+    options: ['保持眼神接觸', '在對方說話時查看手機', '偶爾用簡短的話表示自己在聽', '使用開放式問題'],
+    answer: 1
+  },
+  {
+    q: '同理心回應的核心是？',
+    options: ['給予對方具體的建議解決問題', '辨識並反映對方的情緒感受', '分享自己類似的經歷讓對方不孤單', '讓對方知道情況其實沒那麼糟'],
+    answer: 1
+  },
+  {
+    q: '長者說：「以前鄰居都互相幫忙，現在大家都關著門，不知道隔壁住的是誰。」你聽到的情緒主要是？',
+    options: ['憤怒', '懷念與失落', '不安', '驕傲'],
+    answer: 1
+  },
+  {
+    q: '以下哪個是跨世代溝通最重要的核心態度？',
+    options: ['以同情的眼光看待長者的過時觀念', '以好奇心和尊重取代評判', '保持禮貌但不必真正投入', '避免表達自己的觀點'],
+    answer: 1
+  },
+  {
+    q: '當長者開始說教或批評現代年輕人時，最好的回應策略是？',
+    options: ['輕聲解釋現代生活的不同', '先接納，再用問題把焦點引回長者自己的故事', '表示同意讓對方停止說教', '打斷並改變話題'],
+    answer: 1
+  },
+  {
+    q: '「積極傾聽」與「被動傾聽」的最大差異是？',
+    options: ['積極傾聽需要做筆記', '積極傾聽是全身心投入，讓對方感受到被重視', '積極傾聽只適用於專業諮商師', '積極傾聽要求完全不發言'],
+    answer: 1
+  },
+  {
+    q: '在真人圖書館中，志工最主要的角色是？',
+    options: ['提供正確的人生建議', '記錄長者的生命故事做為研究資料', '引導有意義的對話，讓雙方都感到被理解', '代表年輕世代向長者解釋現代生活'],
+    answer: 2
+  },
+  {
+    q: '找到跨世代共同語言的最有效方式是？',
+    options: ['談論雙方都熟悉的科技話題', '從普世情感（如愛、努力、失去）切入', '避免談論差異太大的主題', '讓長者主導所有話題'],
+    answer: 1
+  },
+  {
+    q: '以下哪個回應最能展現積極傾聽、同理心和跨世代溝通的綜合運用？',
+    options: [
+      '「您說的我都懂，其實現在年輕人也很辛苦。」',
+      '「所以那段時間對您來說很艱難，但也讓您變得更堅強？我很好奇，那種堅持的力量是從哪裡來的？」',
+      '「嗯嗯，是喔。那您後來怎麼了？」',
+      '「您的故事讓我想到我自己也有類似的經歷⋯⋯」'
+    ],
+    answer: 1
+  }
+];
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+let currentScreen = 'screen-welcome';
+
+function goTo(screenId) {
+  document.getElementById(currentScreen).classList.remove('active');
+  document.getElementById(screenId).classList.add('active');
+  currentScreen = screenId;
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress() {
+  const idx = SCREENS.indexOf(currentScreen);
+  const pct = Math.round((idx / (SCREENS.length - 1)) * 100);
+  document.getElementById('globalProgress').style.width = pct + '%';
+  const labels = ['準備開始','填寫資料','模組一：教材','模組一：情境練習','模組一：小測驗','模組二：教材','模組二：情境練習','模組二：小測驗','模組三：教材','模組三：情境練習','模組三：小測驗','最終考核','後測問卷','課程完成'];
+  document.getElementById('progressLabel').textContent = labels[idx] || '';
+}
+
+// ============================================================
+// BASIC INFO FORM
+// ============================================================
+function submitInfo() {
+  const name = document.getElementById('inputName').value.trim();
+  const email = document.getElementById('inputEmail').value.trim();
+  let valid = true;
+  if (!name) { document.getElementById('errName').style.display = 'block'; valid = false; }
+  else document.getElementById('errName').style.display = 'none';
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('errEmail').style.display = 'block'; valid = false; }
+  else document.getElementById('errEmail').style.display = 'none';
+  if (!valid) return;
+  state.name = name;
+  state.email = email;
+  state.startTime = new Date().toISOString();
+  initModules();
+  goTo('screen-m1-content');
+}
+
+// ============================================================
+// SLIDE SYSTEM
+// ============================================================
+function initModules() {
+  ['m1','m2','m3'].forEach(m => {
+    state.currentSlides[m] = 0;
+    renderSlide(m);
+    initScenario(m);
+    initQuiz(m);
+  });
+  initFinalQuiz();
+}
+
+function renderSlide(m) {
+  const slides = MODULE_SLIDES[m];
+  const idx = state.currentSlides[m];
+  const slide = slides[idx];
+  const container = document.getElementById(`${m}-slides`);
+  container.innerHTML = `<div class="card"><h3>${slide.title}</h3>${slide.content}</div>`;
+  document.getElementById(`${m}-counter`).textContent = `${idx + 1} / ${slides.length}`;
+  document.getElementById(`${m}-prev`).disabled = idx === 0;
+  const nextBtn = document.getElementById(`${m}-next`);
+  if (idx === slides.length - 1) {
+    nextBtn.textContent = '完成閱讀，進入情境練習 →';
+    nextBtn.onclick = () => goTo(`screen-${m}-scenario`);
+  } else {
+    nextBtn.textContent = '下一頁 →';
+    nextBtn.onclick = () => changeSlide(m, 1);
+  }
+}
+
+function changeSlide(m, dir) {
+  const slides = MODULE_SLIDES[m];
+  const next = state.currentSlides[m] + dir;
+  if (next < 0 || next >= slides.length) return;
+  state.currentSlides[m] = next;
+  renderSlide(m);
+}
+
+// ============================================================
+// SCENARIO SYSTEM
+// ============================================================
+function initScenario(m) {
+  const sc = SCENARIOS[m];
+  const chat = document.getElementById(`${m}-chat`);
+  const choicesEl = document.getElementById(`${m}-choices`);
+  state.scenarioStep[m] = 0;
+  state.scenarioDone[m] = false;
+
+  chat.innerHTML = sc.setup.map(b => bubbleHTML(b)).join('');
+
+  choicesEl.innerHTML = '<p style="font-size:14px;color:var(--text-muted);margin-bottom:8px;">你會如何回應？</p>' +
+    sc.choices.map((c, i) => `<button class="choice-btn" onclick="selectChoice('${m}',${i})">${c.text}</button>`).join('');
+}
+
+function bubbleHTML({ speaker, avatar, text }) {
+  const isUser = speaker === '我';
+  return `<div class="chat-bubble ${isUser ? 'user' : ''}">
+    <div class="chat-avatar">${avatar}</div>
+    <div>
+      <div class="chat-name">${speaker}</div>
+      <div class="chat-content">${text}</div>
+    </div>
+  </div>`;
+}
+
+function selectChoice(m, idx) {
+  const sc = SCENARIOS[m];
+  const choice = sc.choices[idx];
+  const chat = document.getElementById(`${m}-chat`);
+  const choicesEl = document.getElementById(`${m}-choices`);
+  const feedbackEl = document.getElementById(`${m}-feedback`);
+
+  // Disable all buttons
+  choicesEl.querySelectorAll('.choice-btn').forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === idx) btn.classList.add(`selected-${choice.quality}`);
+  });
+
+  // Score
+  const pts = { good: 2, ok: 1, bad: 0 };
+  state.scenarioScores[m] = pts[choice.quality];
+
+  // Feedback
+  const icons = { good: '🌟', ok: '💡', bad: '🔄' };
+  const labels = { good: '做得很好！', ok: '可以更好', bad: '需要調整' };
+  feedbackEl.innerHTML = `<div class="feedback-box ${choice.quality}"><span class="feedback-icon">${icons[choice.quality]}</span><strong>${labels[choice.quality]}</strong><br>${choice.feedback}</div>`;
+
+  // Add user choice to chat
+  chat.innerHTML += bubbleHTML({ speaker: '我', avatar: '🙋', text: choice.text });
+
+  // After delay, add followup
+  setTimeout(() => {
+    sc.followupResponses.forEach(b => { chat.innerHTML += bubbleHTML(b); });
+    document.getElementById(`${m}-scenario-next`).style.display = 'block';
+    state.scenarioDone[m] = true;
+    chat.scrollTop = chat.scrollHeight;
+  }, 800);
+}
+
+// ============================================================
+// QUIZ SYSTEM
+// ============================================================
+function initQuiz(m) {
+  const qs = MODULE_QUIZZES[m];
+  const container = document.getElementById(`${m}-quiz-container`);
+  state.quizAnswers[m] = new Array(qs.length).fill(null);
+  container.innerHTML = qs.map((q, qi) => quizQuestionHTML(m, qi, q)).join('');
+}
+
+function quizQuestionHTML(m, qi, q) {
+  const opts = q.options.map((opt, oi) =>
+    `<button class="quiz-option" onclick="selectQuizAnswer('${m}',${qi},${oi})">${opt}</button>`
+  ).join('');
+  return `<div class="quiz-question" id="${m}-q${qi}">
+    <div class="q-num">第 ${qi + 1} 題</div>
+    <div class="q-text">${q.q}</div>
+    <div class="quiz-options">${opts}</div>
+  </div>`;
+}
+
+function selectQuizAnswer(m, qi, oi) {
+  const qs = MODULE_QUIZZES[m];
+  const q = qs[qi];
+  const qEl = document.getElementById(`${m}-q${qi}`);
+  if (qEl.classList.contains('answered')) return;
+  qEl.classList.add('answered');
+  state.quizAnswers[m][qi] = oi;
+  const opts = qEl.querySelectorAll('.quiz-option');
+  opts.forEach((btn, i) => {
+    btn.classList.add('answered');
+    if (i === q.answer) btn.classList.add('correct');
+    else if (i === oi && oi !== q.answer) btn.classList.add('wrong');
+  });
+  // Check if all answered
+  if (state.quizAnswers[m].every(a => a !== null)) {
+    showModuleQuizResult(m);
+  }
+}
+
+function showModuleQuizResult(m) {
+  const qs = MODULE_QUIZZES[m];
+  const correct = state.quizAnswers[m].filter((a, i) => a === qs[i].answer).length;
+  const total = qs.length;
+  const pct = Math.round(correct / total * 100);
+  const pass = pct >= 67;
+  state[`${m}Score`] = pct;
+
+  const resultEl = document.getElementById(`${m}-quiz-result`);
+  resultEl.style.display = 'block';
+  resultEl.innerHTML = `<div class="quiz-result">
+    <div class="score-big">${correct}/${total}</div>
+    <div class="score-label">答對題數</div>
+    <div class="pass-badge ${pass ? 'pass' : 'fail'}">${pass ? '✓ 通過' : '請複習後繼續'}</div>
+  </div>`;
+  document.getElementById(`${m}-quiz-next`).style.display = 'block';
+}
+
+// ============================================================
+// FINAL QUIZ
+// ============================================================
+function initFinalQuiz() {
+  const container = document.getElementById('final-quiz-container');
+  state.quizAnswers.final = new Array(FINAL_QUIZ.length).fill(null);
+  container.innerHTML = FINAL_QUIZ.map((q, qi) => finalQuizQuestionHTML(qi, q)).join('');
+}
+
+function finalQuizQuestionHTML(qi, q) {
+  const opts = q.options.map((opt, oi) =>
+    `<button class="quiz-option" onclick="selectFinalAnswer(${qi},${oi})">${opt}</button>`
+  ).join('');
+  return `<div class="quiz-question" id="final-q${qi}">
+    <div class="q-num">第 ${qi + 1} 題</div>
+    <div class="q-text">${q.q}</div>
+    <div class="quiz-options">${opts}</div>
+  </div>`;
+}
+
+function selectFinalAnswer(qi, oi) {
+  const q = FINAL_QUIZ[qi];
+  const qEl = document.getElementById(`final-q${qi}`);
+  if (qEl.classList.contains('answered')) return;
+  qEl.classList.add('answered');
+  state.quizAnswers.final[qi] = oi;
+  const opts = qEl.querySelectorAll('.quiz-option');
+  opts.forEach((btn, i) => {
+    btn.classList.add('answered');
+    if (i === q.answer) btn.classList.add('correct');
+    else if (i === oi && oi !== q.answer) btn.classList.add('wrong');
+  });
+  if (state.quizAnswers.final.every(a => a !== null)) {
+    showFinalQuizResult();
+  }
+}
+
+function showFinalQuizResult() {
+  const correct = state.quizAnswers.final.filter((a, i) => a === FINAL_QUIZ[i].answer).length;
+  const total = FINAL_QUIZ.length;
+  const pct = Math.round(correct / total * 100);
+  const pass = pct >= 70;
+  state.finalScore = pct;
+
+  const resultEl = document.getElementById('final-quiz-result');
+  resultEl.style.display = 'block';
+  resultEl.innerHTML = `<div class="quiz-result">
+    <div class="score-big">${pct}分</div>
+    <div class="score-label">最終考核成績（${correct}/${total} 題正確）</div>
+    <div class="pass-badge ${pass ? 'pass' : 'fail'}">${pass ? '✓ 恭喜通過！' : '未達 70 分，建議複習後重新作答'}</div>
+    ${pass ? '' : '<p style="font-size:13px;color:var(--text-muted);margin-top:12px;">你可以回顧各模組的教材後，向主辦單位申請重測。</p>'}
+  </div>`;
+
+  if (pass) {
+    document.getElementById('final-quiz-next').style.display = 'block';
+    sendDataToSheets('quiz_complete');
+  }
+}
+
+// ============================================================
+// SURVEY & COMPLETION
+// ============================================================
+function submitSurveyAndComplete() {
+  sendDataToSheets('all_complete');
+  document.getElementById('statScore').textContent = state.finalScore + '分';
+  goTo('screen-complete');
+}
+
+// ============================================================
+// GOOGLE SHEETS INTEGRATION
+// ============================================================
+async function sendDataToSheets(event) {
+  if (GAS_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') return;
+  const payload = {
+    event,
+    timestamp: new Date().toISOString(),
+    name: state.name,
+    email: state.email,
+    startTime: state.startTime,
+    m1Score: state.m1Score,
+    m2Score: state.m2Score,
+    m3Score: state.m3Score,
+    finalScore: state.finalScore,
+    scenarioM1: state.scenarioScores.m1,
+    scenarioM2: state.scenarioScores.m2,
+    scenarioM3: state.scenarioScores.m3,
+  };
+  try {
+    document.getElementById('loadingOverlay').style.display = 'flex';
+    await fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch(e) {
+    console.warn('資料傳送失敗，請確認 GAS_URL 設定：', e);
+  } finally {
+    document.getElementById('loadingOverlay').style.display = 'none';
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Init on load
+updateProgress();
+</script>
+</body>
+</html>
