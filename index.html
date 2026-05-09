@@ -58,16 +58,8 @@
     border-radius: 99px;
     transition: width 0.5s ease;
   }
-  .progress-label {
-    font-size: 12px;
-    opacity: 0.85;
-    margin-top: 4px;
-  }
-  .container {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 32px 16px 80px;
-  }
+  .progress-label { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+  .container { max-width: 720px; margin: 0 auto; padding: 32px 16px 80px; }
   .screen { display: none; animation: fadeIn 0.4s ease; }
   .screen.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -153,19 +145,10 @@
     font-family: inherit;
     letter-spacing: 0.3px;
   }
-  .btn-primary {
-    background: var(--primary);
-    color: white;
-    width: 100%;
-    margin-top: 8px;
-  }
+  .btn-primary { background: var(--primary); color: white; width: 100%; margin-top: 8px; }
   .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(46,125,110,0.3); }
   .btn-primary:active { transform: none; }
-  .btn-secondary {
-    background: transparent;
-    color: var(--primary);
-    border: 2px solid var(--primary);
-  }
+  .btn-secondary { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
   .btn-secondary:hover { background: var(--primary); color: white; }
   .btn-accent { background: var(--accent); color: white; }
   .btn-accent:hover { background: #E09614; }
@@ -173,13 +156,7 @@
   .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
 
   /* Module navigation */
-  .module-tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 24px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-  }
+  .module-tabs { display: flex; gap: 8px; margin-bottom: 24px; overflow-x: auto; padding-bottom: 4px; }
   .module-tab {
     flex-shrink: 0;
     padding: 8px 16px;
@@ -239,19 +216,9 @@
     font-size: 15px;
   }
 
-  /* Scenario */
-  .scenario-chat {
-    background: #F0F4F3;
-    border-radius: var(--radius);
-    padding: 20px;
-    margin: 16px 0;
-  }
-  .chat-bubble {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 16px;
-    animation: fadeIn 0.3s ease;
-  }
+  /* Scenario chat */
+  .scenario-chat { background: #F0F4F3; border-radius: var(--radius); padding: 20px; margin: 16px 0; }
+  .chat-bubble { display: flex; gap: 10px; margin-bottom: 16px; animation: fadeIn 0.3s ease; }
   .chat-bubble.user { flex-direction: row-reverse; }
   .chat-avatar {
     width: 38px; height: 38px;
@@ -262,13 +229,7 @@
     background: white;
     box-shadow: 0 2px 6px rgba(0,0,0,0.1);
   }
-  .chat-content {
-    max-width: 80%;
-    padding: 12px 16px;
-    border-radius: 12px;
-    font-size: 15px;
-    line-height: 1.6;
-  }
+  .chat-content { max-width: 80%; padding: 12px 16px; border-radius: 12px; font-size: 15px; line-height: 1.6; }
   .chat-bubble:not(.user) .chat-content { background: white; border-bottom-left-radius: 4px; }
   .chat-bubble.user .chat-content { background: var(--primary); color: white; border-bottom-right-radius: 4px; }
   .chat-name { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
@@ -292,34 +253,84 @@
   .choice-btn.selected-ok { border-color: var(--accent); background: #FFFBF0; }
   .choice-btn.selected-bad { border-color: var(--error); background: #FFF0F0; }
   .choice-btn:disabled { cursor: default; }
-  .feedback-box {
-    border-radius: 8px;
-    padding: 14px 16px;
-    margin-top: 12px;
-    font-size: 14px;
-    animation: fadeIn 0.3s ease;
-  }
+  .feedback-box { border-radius: 8px; padding: 14px 16px; margin-top: 12px; font-size: 14px; animation: fadeIn 0.3s ease; }
   .feedback-box.good { background: #E8F5E9; border-left: 4px solid var(--success); }
   .feedback-box.ok { background: #FFF8E7; border-left: 4px solid var(--accent); }
   .feedback-box.bad { background: #FFEBEE; border-left: 4px solid var(--error); }
   .feedback-icon { font-size: 18px; margin-right: 6px; }
 
-  /* Quiz */
-  .quiz-question {
-    background: var(--card-bg);
+  /* Elder type selection */
+  .elder-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .elder-type-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 10px;
+    background: white;
     border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .elder-type-btn:hover { border-color: var(--primary); background: #F0FAF8; }
+  .elder-type-btn.selected { border-color: var(--primary); background: #E8F5F1; box-shadow: 0 0 0 3px rgba(46,125,110,0.12); }
+  .elder-type-btn .et-icon { font-size: 28px; }
+  .elder-type-btn .et-label { font-size: 13px; font-weight: 600; color: var(--text); }
+
+  /* AI Loading */
+  .ai-loading-card {
+    background: var(--card-bg);
     border-radius: var(--radius);
-    padding: 20px;
+    padding: 48px 24px;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
     margin-bottom: 20px;
   }
-  .quiz-question .q-num {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--primary);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 8px;
+  .ai-loading-card p { color: var(--text-muted); font-size: 15px; margin-top: 16px; }
+
+  /* Or divider */
+  .or-divider {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 20px 0;
+    position: relative;
   }
+  .or-divider::before, .or-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 42%;
+    height: 1px;
+    background: var(--border);
+  }
+  .or-divider::before { left: 0; }
+  .or-divider::after { right: 0; }
+
+  /* Free response */
+  .free-response-area { margin-top: 4px; }
+  .free-response-area label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 8px; color: var(--text); }
+  .free-response-area textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    color: var(--text);
+    transition: border-color 0.2s;
+    min-height: 80px;
+  }
+  .free-response-area textarea:focus { outline: none; border-color: var(--primary); }
+  .free-response-area textarea:disabled { background: #f5f5f5; color: var(--text-muted); }
+
+  /* Quiz */
+  .quiz-question { background: var(--card-bg); border: 2px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; }
+  .quiz-question .q-num { font-size: 12px; font-weight: 700; color: var(--primary); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
   .quiz-question .q-text { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
   .quiz-options { display: flex; flex-direction: column; gap: 8px; }
   .quiz-option {
@@ -336,16 +347,8 @@
   .quiz-option:hover:not(.answered) { border-color: var(--primary); background: #F0FAF8; }
   .quiz-option.correct { border-color: var(--success) !important; background: #E8F5E9 !important; }
   .quiz-option.wrong { border-color: var(--error) !important; background: #FFEBEE !important; }
-  .quiz-option.reveal-correct { border-color: var(--success); background: #E8F5E9; }
   .quiz-option.answered { cursor: default; }
-  .quiz-result {
-    text-align: center;
-    padding: 24px;
-    background: var(--card-bg);
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    margin-top: 16px;
-  }
+  .quiz-result { text-align: center; padding: 24px; background: var(--card-bg); border-radius: var(--radius); border: 1px solid var(--border); margin-top: 16px; }
   .quiz-result .score-big { font-size: 48px; font-weight: 800; color: var(--primary); }
   .quiz-result .score-label { color: var(--text-muted); font-size: 15px; margin-top: 4px; }
   .quiz-result .pass-badge {
@@ -360,12 +363,7 @@
   .quiz-result .pass-badge.fail { background: #FFEBEE; color: var(--error); }
 
   /* Section title */
-  .section-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
+  .section-title { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
   .section-title .icon-circle {
     width: 44px; height: 44px;
     border-radius: 50%;
@@ -378,13 +376,7 @@
   .section-title p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
 
   /* Survey placeholder */
-  .survey-placeholder {
-    text-align: center;
-    padding: 40px 20px;
-    background: var(--card-bg);
-    border-radius: var(--radius);
-    border: 2px dashed var(--border);
-  }
+  .survey-placeholder { text-align: center; padding: 40px 20px; background: var(--card-bg); border-radius: var(--radius); border: 2px dashed var(--border); }
   .survey-placeholder .ph-icon { font-size: 48px; margin-bottom: 12px; }
   .survey-placeholder h3 { color: var(--text-muted); font-size: 18px; margin-bottom: 8px; }
   .survey-placeholder p { color: var(--text-muted); font-size: 14px; }
@@ -418,7 +410,7 @@
   }
   .toast.show { opacity: 1; }
 
-  /* Loading */
+  /* Loading overlay */
   .loading-overlay {
     position: fixed; inset: 0;
     background: rgba(255,255,255,0.9);
@@ -441,6 +433,7 @@
     .card { padding: 20px 16px; }
     .stat-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat-cell .stat-num { font-size: 22px; }
+    .elder-type-grid { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
@@ -472,8 +465,8 @@
       <ul class="steps-list">
         <li><div class="step-info"><strong>填寫基本資料</strong><span>姓名與電子郵件，用於記錄學習歷程</span></div></li>
         <li><div class="step-info"><strong>完成三個訓練模組</strong><span>積極傾聽 · 同理心 · 跨世代溝通</span></div></li>
-        <li><div class="step-info"><strong>通過情境對話練習</strong><span>在模擬情境中實際運用所學技巧</span></div></li>
-        <li><div class="step-info"><strong>完成最終考核</strong><span>選擇題測驗，確認學習成效</span></div></li>
+        <li><div class="step-info"><strong>AI 個人化情境對話練習</strong><span>依你的設定生成專屬情境，可選擇或自行輸入回應</span></div></li>
+        <li><div class="step-info"><strong>完成最終考核</strong><span>選擇題測驗，60 分以上通過</span></div></li>
         <li><div class="step-info"><strong>填寫後測問卷</strong><span>幫助研究團隊了解訓練成效</span></div></li>
       </ul>
     </div>
@@ -525,20 +518,56 @@
     </div>
   </div>
 
-  <!-- MODULE 1 SCENARIO -->
+  <!-- MODULE 1 SCENARIO — AI 生成 -->
   <div class="screen" id="screen-m1-scenario">
     <div class="section-title">
       <div class="icon-circle">🎭</div>
       <div><h2>情境對話練習</h2><p>模組一：積極傾聽</p></div>
     </div>
-    <div class="card">
-      <div class="info-box">🎬 <strong>情境說明：</strong>你正在擔任真人圖書館的引導志工，陳爺爺開始分享他年輕時務農的故事，你要如何回應？</div>
-      <div class="scenario-chat" id="m1-chat"></div>
-      <div class="scenario-choices" id="m1-choices"></div>
-      <div id="m1-feedback" style="margin-top:12px;"></div>
+
+    <!-- Phase 1: Setup -->
+    <div id="m1-setup-phase">
+      <div class="card">
+        <h3>✨ 設定你的練習情境</h3>
+        <p style="color:var(--text-muted);font-size:14px;margin-bottom:20px;">AI 將根據你的選擇，生成一個專屬的跨世代對話情境。</p>
+        <div class="form-group">
+          <label>你將面對哪種類型的長者？</label>
+          <div class="elder-type-grid" id="m1-elder-type"></div>
+        </div>
+        <div class="form-group" style="margin-top:4px;">
+          <label>這個模組你最想練習什麼？<span style="color:var(--text-muted);font-weight:400;"> 選填</span></label>
+          <input type="text" id="m1-practice-focus" placeholder="例：不知道怎麼開口提問、容易分心">
+        </div>
+        <button class="btn btn-primary" onclick="startAIScenario('m1')">✨ 生成個人化情境</button>
+      </div>
     </div>
-    <div id="m1-scenario-next" style="display:none; margin-top:8px;">
-      <button class="btn btn-primary" onclick="goTo('screen-m1-quiz')">完成練習，進入小測驗 →</button>
+
+    <!-- Phase 2: Loading / Error -->
+    <div id="m1-loading-phase" class="ai-loading-card" style="display:none;">
+      <div id="m1-loading-content">
+        <div class="spinner" style="margin:0 auto;"></div>
+        <p>AI 正在為你生成情境⋯⋯</p>
+        <p style="font-size:12px;opacity:0.7;margin-top:4px;">約需 5–10 秒</p>
+      </div>
+      <div id="m1-error-content" style="display:none;">
+        <div style="font-size:36px;margin-bottom:12px;">⚠️</div>
+        <p style="color:var(--error);font-weight:600;">情境生成失敗</p>
+        <p id="m1-error-msg" style="font-size:13px;color:var(--text-muted);margin:8px 0 16px;"></p>
+        <button class="btn btn-secondary btn-sm" style="width:auto;" onclick="resetScenarioSetup('m1')">← 返回重試</button>
+      </div>
+    </div>
+
+    <!-- Phase 3: Scenario -->
+    <div id="m1-scenario-phase" style="display:none;">
+      <div class="card">
+        <div id="m1-info-box" class="info-box"></div>
+        <div class="scenario-chat" id="m1-chat"></div>
+        <div id="m1-interaction-area"></div>
+        <div id="m1-feedback" style="margin-top:12px;"></div>
+      </div>
+      <div id="m1-scenario-next" style="display:none; margin-top:8px;">
+        <button class="btn btn-primary" onclick="goTo('screen-m1-quiz')">完成練習，進入小測驗 →</button>
+      </div>
     </div>
   </div>
 
@@ -555,7 +584,7 @@
     </div>
   </div>
 
-  <!-- ===== SCREEN: MODULE 2 — 同理心 ===== -->
+  <!-- ===== MODULE 2 — 同理心 ===== -->
   <div class="screen" id="screen-m2-content">
     <div class="module-tabs" id="moduleTabs2">
       <div class="module-tab done">模組一 ✓</div>
@@ -574,19 +603,53 @@
     </div>
   </div>
 
+  <!-- MODULE 2 SCENARIO — AI 生成 -->
   <div class="screen" id="screen-m2-scenario">
     <div class="section-title">
       <div class="icon-circle">🎭</div>
       <div><h2>情境對話練習</h2><p>模組二：同理心</p></div>
     </div>
-    <div class="card">
-      <div class="info-box">🎬 <strong>情境說明：</strong>李奶奶談到她的孩子很少回家探望，語氣中帶著明顯的落寞，你要如何回應？</div>
-      <div class="scenario-chat" id="m2-chat"></div>
-      <div class="scenario-choices" id="m2-choices"></div>
-      <div id="m2-feedback" style="margin-top:12px;"></div>
+
+    <div id="m2-setup-phase">
+      <div class="card">
+        <h3>✨ 設定你的練習情境</h3>
+        <p style="color:var(--text-muted);font-size:14px;margin-bottom:20px;">AI 將根據你的選擇，生成一個專屬的跨世代對話情境。</p>
+        <div class="form-group">
+          <label>你將面對哪種類型的長者？</label>
+          <div class="elder-type-grid" id="m2-elder-type"></div>
+        </div>
+        <div class="form-group" style="margin-top:4px;">
+          <label>這個模組你最想練習什麼？<span style="color:var(--text-muted);font-weight:400;"> 選填</span></label>
+          <input type="text" id="m2-practice-focus" placeholder="例：不知道怎麼回應傷心情緒、怕說錯話">
+        </div>
+        <button class="btn btn-primary" onclick="startAIScenario('m2')">✨ 生成個人化情境</button>
+      </div>
     </div>
-    <div id="m2-scenario-next" style="display:none; margin-top:8px;">
-      <button class="btn btn-primary" onclick="goTo('screen-m2-quiz')">完成練習，進入小測驗 →</button>
+
+    <div id="m2-loading-phase" class="ai-loading-card" style="display:none;">
+      <div id="m2-loading-content">
+        <div class="spinner" style="margin:0 auto;"></div>
+        <p>AI 正在為你生成情境⋯⋯</p>
+        <p style="font-size:12px;opacity:0.7;margin-top:4px;">約需 5–10 秒</p>
+      </div>
+      <div id="m2-error-content" style="display:none;">
+        <div style="font-size:36px;margin-bottom:12px;">⚠️</div>
+        <p style="color:var(--error);font-weight:600;">情境生成失敗</p>
+        <p id="m2-error-msg" style="font-size:13px;color:var(--text-muted);margin:8px 0 16px;"></p>
+        <button class="btn btn-secondary btn-sm" style="width:auto;" onclick="resetScenarioSetup('m2')">← 返回重試</button>
+      </div>
+    </div>
+
+    <div id="m2-scenario-phase" style="display:none;">
+      <div class="card">
+        <div id="m2-info-box" class="info-box"></div>
+        <div class="scenario-chat" id="m2-chat"></div>
+        <div id="m2-interaction-area"></div>
+        <div id="m2-feedback" style="margin-top:12px;"></div>
+      </div>
+      <div id="m2-scenario-next" style="display:none; margin-top:8px;">
+        <button class="btn btn-primary" onclick="goTo('screen-m2-quiz')">完成練習，進入小測驗 →</button>
+      </div>
     </div>
   </div>
 
@@ -602,7 +665,7 @@
     </div>
   </div>
 
-  <!-- ===== SCREEN: MODULE 3 — 跨世代溝通 ===== -->
+  <!-- ===== MODULE 3 — 跨世代溝通 ===== -->
   <div class="screen" id="screen-m3-content">
     <div class="module-tabs" id="moduleTabs3">
       <div class="module-tab done">模組一 ✓</div>
@@ -621,19 +684,53 @@
     </div>
   </div>
 
+  <!-- MODULE 3 SCENARIO — AI 生成 -->
   <div class="screen" id="screen-m3-scenario">
     <div class="section-title">
       <div class="icon-circle">🎭</div>
       <div><h2>情境對話練習</h2><p>模組三：跨世代溝通</p></div>
     </div>
-    <div class="card">
-      <div class="info-box">🎬 <strong>情境說明：</strong>王爺爺對現在年輕人常常看手機感到不解，並開始表達不滿，你要如何化解並引導對話？</div>
-      <div class="scenario-chat" id="m3-chat"></div>
-      <div class="scenario-choices" id="m3-choices"></div>
-      <div id="m3-feedback" style="margin-top:12px;"></div>
+
+    <div id="m3-setup-phase">
+      <div class="card">
+        <h3>✨ 設定你的練習情境</h3>
+        <p style="color:var(--text-muted);font-size:14px;margin-bottom:20px;">AI 將根據你的選擇，生成一個專屬的跨世代對話情境。</p>
+        <div class="form-group">
+          <label>你將面對哪種類型的長者？</label>
+          <div class="elder-type-grid" id="m3-elder-type"></div>
+        </div>
+        <div class="form-group" style="margin-top:4px;">
+          <label>這個模組你最想練習什麼？<span style="color:var(--text-muted);font-weight:400;"> 選填</span></label>
+          <input type="text" id="m3-practice-focus" placeholder="例：遇到觀念差異不知如何回應">
+        </div>
+        <button class="btn btn-primary" onclick="startAIScenario('m3')">✨ 生成個人化情境</button>
+      </div>
     </div>
-    <div id="m3-scenario-next" style="display:none; margin-top:8px;">
-      <button class="btn btn-primary" onclick="goTo('screen-m3-quiz')">完成練習，進入小測驗 →</button>
+
+    <div id="m3-loading-phase" class="ai-loading-card" style="display:none;">
+      <div id="m3-loading-content">
+        <div class="spinner" style="margin:0 auto;"></div>
+        <p>AI 正在為你生成情境⋯⋯</p>
+        <p style="font-size:12px;opacity:0.7;margin-top:4px;">約需 5–10 秒</p>
+      </div>
+      <div id="m3-error-content" style="display:none;">
+        <div style="font-size:36px;margin-bottom:12px;">⚠️</div>
+        <p style="color:var(--error);font-weight:600;">情境生成失敗</p>
+        <p id="m3-error-msg" style="font-size:13px;color:var(--text-muted);margin:8px 0 16px;"></p>
+        <button class="btn btn-secondary btn-sm" style="width:auto;" onclick="resetScenarioSetup('m3')">← 返回重試</button>
+      </div>
+    </div>
+
+    <div id="m3-scenario-phase" style="display:none;">
+      <div class="card">
+        <div id="m3-info-box" class="info-box"></div>
+        <div class="scenario-chat" id="m3-chat"></div>
+        <div id="m3-interaction-area"></div>
+        <div id="m3-feedback" style="margin-top:12px;"></div>
+      </div>
+      <div id="m3-scenario-next" style="display:none; margin-top:8px;">
+        <button class="btn btn-primary" onclick="goTo('screen-m3-quiz')">完成練習，進入小測驗 →</button>
+      </div>
     </div>
   </div>
 
@@ -653,10 +750,10 @@
   <div class="screen" id="screen-final-quiz">
     <div class="section-title">
       <div class="icon-circle">🏆</div>
-      <div><h2>最終考核</h2><p>綜合測驗 — 共 10 題，70 分以上通過</p></div>
+      <div><h2>最終考核</h2><p>綜合測驗 — 共 10 題，60 分以上通過</p></div>
     </div>
     <div class="card" style="background:#FFF8E7; border-color:var(--accent);">
-      <p>⚠️ 此考核將測驗你在三個模組中的學習成果，請仔細閱讀每一題後再作答。</p>
+      <p>⚠️ 此考核將測驗你在三個模組中的學習成果，60 分以上即可通過。請仔細閱讀每一題後再作答。</p>
     </div>
     <div id="final-quiz-container"></div>
     <div id="final-quiz-result" style="display:none;"></div>
@@ -672,7 +769,6 @@
       <div><h2>後測問卷</h2><p>請填寫以下問卷，幫助研究團隊了解訓練成效</p></div>
     </div>
     <div id="survey-container">
-      <!-- 量表題目將在此填入 -->
       <div class="survey-placeholder">
         <div class="ph-icon">📝</div>
         <h3>問卷即將上線</h3>
@@ -719,7 +815,7 @@
 
 <script>
 // ============================================================
-// CONFIGURATION — 請在部署後填入 Google Apps Script 網址
+// CONFIGURATION
 // ============================================================
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbxZTqKuiFxKEU_o4yYlWp8dbpfB4Z7ySHOOiUIhYHBMXqvjST5DuBEsF950OkxtGt8/exec';
 
@@ -734,8 +830,7 @@ const state = {
   finalScore: 0,
   scenarioScores: { m1: 0, m2: 0, m3: 0 },
   currentSlides: { m1: 0, m2: 0, m3: 0 },
-  scenarioStep: { m1: 0, m2: 0, m3: 0 },
-  scenarioDone: { m1: false, m2: false, m3: false },
+  aiScenarios: { m1: null, m2: null, m3: null },
   quizAnswers: { m1: [], m2: [], m3: [], final: [] },
 };
 
@@ -913,51 +1008,6 @@ const MODULE_SLIDES = {
   ]
 };
 
-const SCENARIOS = {
-  m1: {
-    setup: [
-      { speaker: '陳爺爺', avatar: '👴', text: '我年輕的時候啊，每天天還沒亮就要去田裡，插秧、除草⋯⋯現在的年輕人哪裡知道這種辛苦。' }
-    ],
-    choices: [
-      { text: '哦，是喔。（點點頭）那後來您有繼續務農嗎？', quality: 'good', feedback: '很好！你用簡短的回應表示你在聽，並用開放式問題鼓勵他繼續分享，沒有打斷或評判。' },
-      { text: '您說得對，現在年輕人真的太享福了，都不知道農業有多辛苦。', quality: 'ok', feedback: '你的回應表現了同意，但轉移到了對現代年輕人的評論，反而讓對話離開了爺爺的故事。試著把焦點放回他的經歷上。' },
-      { text: '現在農業都機械化了，您知道嗎？其實效率高很多！', quality: 'bad', feedback: '這個回應立刻轉移到自己的知識分享，完全忽略了爺爺想表達的情感。積極傾聽的重點是讓對方感覺被聽見，而不是展示自己的知識。' },
-    ],
-    followup: '那時候最辛苦的是什麼？',
-    followupResponses: [
-      { text: '最辛苦的就是沒得休息⋯⋯但那時候大家都這樣，反而有種革命情感。你們現在⋯⋯還有這種感覺嗎？', speaker: '陳爺爺', avatar: '👴' }
-    ]
-  },
-  m2: {
-    setup: [
-      { speaker: '李奶奶', avatar: '👵', text: '我的孩子們都在外地工作，已經半年多沒回來了⋯⋯過年也說不確定⋯⋯' }
-    ],
-    choices: [
-      { text: '聽起來，您心裡有些寂寞和失落，很想念和孩子們在一起的時光。', quality: 'good', feedback: '非常好！你準確地辨識並反映了奶奶的情緒（寂寞、失落），讓她感覺被真正理解，而不是被說教或被安慰。' },
-      { text: '沒關係啊，現在有視訊可以聯絡，也很方便的！', quality: 'ok', feedback: '你想安慰奶奶，這個出發點是好的，但「沒關係」和「方便」讓人感覺你在否定她的情緒。先理解感受，再提建議會更好。' },
-      { text: '現在年輕人工作都很忙，他們也很辛苦的，您要體諒他們。', quality: 'bad', feedback: '這個回應站在孩子那邊替他們辯護，讓奶奶感覺自己的情緒不被接受，甚至被否定。同理心需要先進入對方的感受世界。' },
-    ],
-    followup: '謝謝你⋯⋯',
-    followupResponses: [
-      { text: '謝謝你理解我的感受⋯⋯其實我也知道他們忙，只是有時候還是會想到以前大家圍桌吃飯的樣子。', speaker: '李奶奶', avatar: '👵' }
-    ]
-  },
-  m3: {
-    setup: [
-      { speaker: '王爺爺', avatar: '👴', text: '你們年輕人啊，走路也在滑手機，吃飯也在滑⋯⋯這樣的人生有什麼意思！' }
-    ],
-    choices: [
-      { text: '您說得很有道理。其實手機對我們來說有時候也是一種壓力⋯⋯您年輕的時候，遇到壓力都怎麼排解呢？', quality: 'good', feedback: '很棒！你先接納爺爺的說法，沒有辯論，然後巧妙地把對話引回他的生命經驗，這正是跨世代溝通的精髓。' },
-      { text: '爺爺，手機其實很有用的！可以查資料、聯絡家人、看新聞⋯⋯', quality: 'ok', feedback: '你想解釋手機的好處，這是自然的反應，但對爺爺來說，這像是在反駁他。試著先接納他的觀點，再慢慢引導。' },
-      { text: '爺爺您說的沒錯，手機確實讓人際關係變淡了。', quality: 'bad', feedback: '雖然你沒有辯論，但全盤同意讓對話陷入僵局，也沒有引導爺爺分享他自己的故事。跨世代溝通需要找到共同語言，而不只是讓步。' },
-    ],
-    followup: '哦？壓力？',
-    followupResponses: [
-      { text: '我們那時候哪有什麼壓力啊⋯⋯就是去找朋友聊天，或者去田裡做做事，出出汗，就好了。其實我倒是很好奇，你們現在怎麼交朋友的？', speaker: '王爺爺', avatar: '👴' }
-    ]
-  }
-};
-
 const MODULE_QUIZZES = {
   m1: [
     {
@@ -1071,6 +1121,16 @@ const FINAL_QUIZ = [
 ];
 
 // ============================================================
+// ELDER TYPES
+// ============================================================
+const ELDER_TYPES = [
+  { label: '爺爺型', value: '個性健談的老爺爺，喜歡回憶往事，有時感慨萬千', icon: '👴' },
+  { label: '奶奶型', value: '溫柔但情感豐富的老奶奶，有時帶著思念或憂鬱', icon: '👵' },
+  { label: '鄰居長者', value: '平易近人但略帶保守的鄰居長者，觀念傳統', icon: '🏘️' },
+  { label: '機構長者', value: '住在安養機構、渴望被關注的長者，內心較孤寂', icon: '🏥' },
+];
+
+// ============================================================
 // NAVIGATION
 // ============================================================
 let currentScreen = 'screen-welcome';
@@ -1116,8 +1176,9 @@ function submitInfo() {
 function initModules() {
   ['m1','m2','m3'].forEach(m => {
     state.currentSlides[m] = 0;
+    state.aiScenarios[m] = null;
     renderSlide(m);
-    initScenario(m);
+    initScenarioSetup(m);
     initQuiz(m);
   });
   initFinalQuiz();
@@ -1150,19 +1211,164 @@ function changeSlide(m, dir) {
 }
 
 // ============================================================
-// SCENARIO SYSTEM
+// AI SCENARIO SETUP
 // ============================================================
-function initScenario(m) {
-  const sc = SCENARIOS[m];
+function initScenarioSetup(m) {
+  const container = document.getElementById(`${m}-elder-type`);
+  container.innerHTML = ELDER_TYPES.map((et, i) =>
+    `<button class="elder-type-btn" data-value="${et.value}" onclick="selectElderType('${m}',${i})">
+      <span class="et-icon">${et.icon}</span>
+      <span class="et-label">${et.label}</span>
+    </button>`
+  ).join('');
+}
+
+function selectElderType(m, idx) {
+  document.querySelectorAll(`#${m}-elder-type .elder-type-btn`).forEach(btn => btn.classList.remove('selected'));
+  document.querySelectorAll(`#${m}-elder-type .elder-type-btn`)[idx].classList.add('selected');
+}
+
+async function startAIScenario(m) {
+  const selected = document.querySelector(`#${m}-elder-type .elder-type-btn.selected`);
+  if (!selected) { showToast('請先選擇長者類型'); return; }
+
+  const elderType = selected.dataset.value;
+  const practiceContext = document.getElementById(`${m}-practice-focus`).value.trim();
+
+  document.getElementById(`${m}-setup-phase`).style.display = 'none';
+  document.getElementById(`${m}-loading-phase`).style.display = 'block';
+
+  try {
+    const result = await callGASAction('generate_scenario', { moduleId: m, elderType, practiceContext });
+    if (result.status !== 'ok') throw new Error(result.message || 'AI 回傳錯誤');
+
+    state.aiScenarios[m] = result.data;
+    renderAIScenario(m, result.data);
+
+    document.getElementById(`${m}-loading-phase`).style.display = 'none';
+    document.getElementById(`${m}-scenario-phase`).style.display = 'block';
+
+  } catch (err) {
+    document.getElementById(`${m}-loading-content`).style.display = 'none';
+    document.getElementById(`${m}-error-content`).style.display = 'block';
+    document.getElementById(`${m}-error-msg`).textContent = err.message || '請確認網路連線後再試。';
+  }
+}
+
+function resetScenarioSetup(m) {
+  document.getElementById(`${m}-error-content`).style.display = 'none';
+  document.getElementById(`${m}-loading-content`).style.display = 'block';
+  document.getElementById(`${m}-loading-phase`).style.display = 'none';
+  document.getElementById(`${m}-setup-phase`).style.display = 'block';
+}
+
+function renderAIScenario(m, scenario) {
+  document.getElementById(`${m}-info-box`).innerHTML =
+    `🎬 <strong>AI 生成情境｜${scenario.infoBox}：</strong>請閱讀對話後，選擇一個回應選項，或自行輸入你的回應由 AI 評分。`;
+
   const chat = document.getElementById(`${m}-chat`);
-  const choicesEl = document.getElementById(`${m}-choices`);
-  state.scenarioStep[m] = 0;
-  state.scenarioDone[m] = false;
+  chat.innerHTML = bubbleHTML({ speaker: scenario.speaker, avatar: scenario.avatar, text: scenario.opening });
 
-  chat.innerHTML = sc.setup.map(b => bubbleHTML(b)).join('');
+  const choicesHTML = scenario.choices.map((c, i) =>
+    `<button class="choice-btn" onclick="selectAIChoice('${m}',${i})">${c.text}</button>`
+  ).join('');
 
-  choicesEl.innerHTML = '<p style="font-size:14px;color:var(--text-muted);margin-bottom:8px;">你會如何回應？</p>' +
-    sc.choices.map((c, i) => `<button class="choice-btn" onclick="selectChoice('${m}',${i})">${c.text}</button>`).join('');
+  const nextScreen = m === 'm1' ? 'screen-m1-quiz' : m === 'm2' ? 'screen-m2-quiz' : 'screen-m3-quiz';
+
+  document.getElementById(`${m}-interaction-area`).innerHTML = `
+    <p style="font-size:14px;color:var(--text-muted);margin-bottom:8px;">你會如何回應？</p>
+    <div class="scenario-choices" id="${m}-choices">${choicesHTML}</div>
+    <div class="or-divider">— 或 —</div>
+    <div class="free-response-area" id="${m}-free-area">
+      <label>自行輸入你的回應，由 AI 即時評分</label>
+      <textarea id="${m}-free-input" placeholder="用自己的話，打出你想說的回應⋯⋯"></textarea>
+      <button class="btn btn-secondary btn-sm" style="margin-top:8px;width:auto;" onclick="submitFreeResponse('${m}')">送出並獲得 AI 評分 →</button>
+    </div>
+  `;
+}
+
+function selectAIChoice(m, choiceIdx) {
+  const scenario = state.aiScenarios[m];
+  const choice = scenario.choices[choiceIdx];
+  const chat = document.getElementById(`${m}-chat`);
+
+  document.querySelectorAll(`#${m}-choices .choice-btn`).forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === choiceIdx) btn.classList.add(`selected-${choice.quality}`);
+  });
+
+  const freeArea = document.getElementById(`${m}-free-area`);
+  if (freeArea) freeArea.style.display = 'none';
+
+  const pts = { good: 2, ok: 1, bad: 0 };
+  state.scenarioScores[m] = pts[choice.quality] ?? 0;
+
+  chat.innerHTML += bubbleHTML({ speaker: '我', avatar: '🙋', text: choice.text });
+
+  showScenarioFeedback(m, choice.quality, choice.feedback);
+
+  setTimeout(() => {
+    chat.innerHTML += bubbleHTML({ speaker: scenario.speaker, avatar: scenario.avatar, text: scenario.followup });
+    document.getElementById(`${m}-scenario-next`).style.display = 'block';
+    chat.scrollTop = chat.scrollHeight;
+  }, 800);
+}
+
+async function submitFreeResponse(m) {
+  const text = document.getElementById(`${m}-free-input`).value.trim();
+  if (!text) { showToast('請先輸入你的回應'); return; }
+
+  const scenario = state.aiScenarios[m];
+  const chat = document.getElementById(`${m}-chat`);
+
+  document.querySelectorAll(`#${m}-choices .choice-btn`).forEach(btn => {
+    btn.disabled = true;
+    btn.classList.add('answered');
+  });
+  document.getElementById(`${m}-free-input`).disabled = true;
+  document.querySelector(`#${m}-free-area button`).disabled = true;
+
+  chat.innerHTML += bubbleHTML({ speaker: '我', avatar: '🙋', text });
+  chat.scrollTop = chat.scrollHeight;
+
+  const feedbackEl = document.getElementById(`${m}-feedback`);
+  feedbackEl.innerHTML = `<div style="display:flex;align-items:center;gap:10px;padding:14px;color:var(--text-muted);font-size:14px;">
+    <div class="spinner" style="width:24px;height:24px;border-width:3px;flex-shrink:0;"></div>AI 正在評分⋯⋯
+  </div>`;
+
+  try {
+    const result = await callGASAction('evaluate_response', {
+      moduleId: m,
+      speaker: scenario.speaker,
+      opening: scenario.opening,
+      userResponse: text
+    });
+    const { quality, feedback } = result.data;
+    const pts = { good: 2, ok: 1, bad: 0 };
+    state.scenarioScores[m] = pts[quality] ?? 1;
+    showScenarioFeedback(m, quality, feedback);
+  } catch {
+    state.scenarioScores[m] = 1;
+    feedbackEl.innerHTML = `<div class="feedback-box ok">
+      <span class="feedback-icon">💡</span><strong>AI 評分暫時無法使用</strong><br>請繼續下一步，稍後可重新嘗試。
+    </div>`;
+  }
+
+  setTimeout(() => {
+    chat.innerHTML += bubbleHTML({ speaker: scenario.speaker, avatar: scenario.avatar, text: scenario.followup });
+    document.getElementById(`${m}-scenario-next`).style.display = 'block';
+    chat.scrollTop = chat.scrollHeight;
+  }, 800);
+}
+
+function showScenarioFeedback(m, quality, feedback) {
+  const icons  = { good: '🌟', ok: '💡', bad: '🔄' };
+  const labels = { good: '做得很好！', ok: '可以更好', bad: '需要調整' };
+  document.getElementById(`${m}-feedback`).innerHTML =
+    `<div class="feedback-box ${quality}">
+      <span class="feedback-icon">${icons[quality] || '💡'}</span>
+      <strong>${labels[quality] || '回饋'}</strong><br>${feedback}
+    </div>`;
 }
 
 function bubbleHTML({ speaker, avatar, text }) {
@@ -1174,40 +1380,6 @@ function bubbleHTML({ speaker, avatar, text }) {
       <div class="chat-content">${text}</div>
     </div>
   </div>`;
-}
-
-function selectChoice(m, idx) {
-  const sc = SCENARIOS[m];
-  const choice = sc.choices[idx];
-  const chat = document.getElementById(`${m}-chat`);
-  const choicesEl = document.getElementById(`${m}-choices`);
-  const feedbackEl = document.getElementById(`${m}-feedback`);
-
-  // Disable all buttons
-  choicesEl.querySelectorAll('.choice-btn').forEach((btn, i) => {
-    btn.disabled = true;
-    if (i === idx) btn.classList.add(`selected-${choice.quality}`);
-  });
-
-  // Score
-  const pts = { good: 2, ok: 1, bad: 0 };
-  state.scenarioScores[m] = pts[choice.quality];
-
-  // Feedback
-  const icons = { good: '🌟', ok: '💡', bad: '🔄' };
-  const labels = { good: '做得很好！', ok: '可以更好', bad: '需要調整' };
-  feedbackEl.innerHTML = `<div class="feedback-box ${choice.quality}"><span class="feedback-icon">${icons[choice.quality]}</span><strong>${labels[choice.quality]}</strong><br>${choice.feedback}</div>`;
-
-  // Add user choice to chat
-  chat.innerHTML += bubbleHTML({ speaker: '我', avatar: '🙋', text: choice.text });
-
-  // After delay, add followup
-  setTimeout(() => {
-    sc.followupResponses.forEach(b => { chat.innerHTML += bubbleHTML(b); });
-    document.getElementById(`${m}-scenario-next`).style.display = 'block';
-    state.scenarioDone[m] = true;
-    chat.scrollTop = chat.scrollHeight;
-  }, 800);
 }
 
 // ============================================================
@@ -1238,16 +1410,12 @@ function selectQuizAnswer(m, qi, oi) {
   if (qEl.classList.contains('answered')) return;
   qEl.classList.add('answered');
   state.quizAnswers[m][qi] = oi;
-  const opts = qEl.querySelectorAll('.quiz-option');
-  opts.forEach((btn, i) => {
+  qEl.querySelectorAll('.quiz-option').forEach((btn, i) => {
     btn.classList.add('answered');
     if (i === q.answer) btn.classList.add('correct');
     else if (i === oi && oi !== q.answer) btn.classList.add('wrong');
   });
-  // Check if all answered
-  if (state.quizAnswers[m].every(a => a !== null)) {
-    showModuleQuizResult(m);
-  }
+  if (state.quizAnswers[m].every(a => a !== null)) showModuleQuizResult(m);
 }
 
 function showModuleQuizResult(m) {
@@ -1271,10 +1439,26 @@ function showModuleQuizResult(m) {
 // ============================================================
 // FINAL QUIZ
 // ============================================================
+let currentFinalQuiz = null;
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 function initFinalQuiz() {
+  currentFinalQuiz = [...FINAL_QUIZ];
+  renderFinalQuiz();
+}
+
+function renderFinalQuiz() {
   const container = document.getElementById('final-quiz-container');
-  state.quizAnswers.final = new Array(FINAL_QUIZ.length).fill(null);
-  container.innerHTML = FINAL_QUIZ.map((q, qi) => finalQuizQuestionHTML(qi, q)).join('');
+  state.quizAnswers.final = new Array(currentFinalQuiz.length).fill(null);
+  container.innerHTML = currentFinalQuiz.map((q, qi) => finalQuizQuestionHTML(qi, q)).join('');
 }
 
 function finalQuizQuestionHTML(qi, q) {
@@ -1289,27 +1473,24 @@ function finalQuizQuestionHTML(qi, q) {
 }
 
 function selectFinalAnswer(qi, oi) {
-  const q = FINAL_QUIZ[qi];
+  const q = currentFinalQuiz[qi];
   const qEl = document.getElementById(`final-q${qi}`);
   if (qEl.classList.contains('answered')) return;
   qEl.classList.add('answered');
   state.quizAnswers.final[qi] = oi;
-  const opts = qEl.querySelectorAll('.quiz-option');
-  opts.forEach((btn, i) => {
+  qEl.querySelectorAll('.quiz-option').forEach((btn, i) => {
     btn.classList.add('answered');
     if (i === q.answer) btn.classList.add('correct');
     else if (i === oi && oi !== q.answer) btn.classList.add('wrong');
   });
-  if (state.quizAnswers.final.every(a => a !== null)) {
-    showFinalQuizResult();
-  }
+  if (state.quizAnswers.final.every(a => a !== null)) showFinalQuizResult();
 }
 
 function showFinalQuizResult() {
-  const correct = state.quizAnswers.final.filter((a, i) => a === FINAL_QUIZ[i].answer).length;
-  const total = FINAL_QUIZ.length;
+  const correct = state.quizAnswers.final.filter((a, i) => a === currentFinalQuiz[i].answer).length;
+  const total = currentFinalQuiz.length;
   const pct = Math.round(correct / total * 100);
-  const pass = pct >= 70;
+  const pass = pct >= 60;
   state.finalScore = pct;
 
   const resultEl = document.getElementById('final-quiz-result');
@@ -1317,14 +1498,22 @@ function showFinalQuizResult() {
   resultEl.innerHTML = `<div class="quiz-result">
     <div class="score-big">${pct}分</div>
     <div class="score-label">最終考核成績（${correct}/${total} 題正確）</div>
-    <div class="pass-badge ${pass ? 'pass' : 'fail'}">${pass ? '✓ 恭喜通過！' : '未達 70 分，建議複習後重新作答'}</div>
-    ${pass ? '' : '<p style="font-size:13px;color:var(--text-muted);margin-top:12px;">你可以回顧各模組的教材後，向主辦單位申請重測。</p>'}
+    <div class="pass-badge ${pass ? 'pass' : 'fail'}">${pass ? '✓ 恭喜通過！' : '未達 60 分，請重新作答'}</div>
+    ${!pass ? `<div style="margin-top:16px;"><button class="btn btn-accent" style="width:auto;padding:12px 28px;" onclick="retryFinalQuiz()">🔄 重新作答</button></div>` : ''}
   </div>`;
 
   if (pass) {
     document.getElementById('final-quiz-next').style.display = 'block';
     sendDataToSheets('quiz_complete');
   }
+}
+
+function retryFinalQuiz() {
+  currentFinalQuiz = shuffleArray([...FINAL_QUIZ]);
+  document.getElementById('final-quiz-result').style.display = 'none';
+  document.getElementById('final-quiz-next').style.display = 'none';
+  renderFinalQuiz();
+  document.getElementById('screen-final-quiz').scrollIntoView({ behavior: 'smooth' });
 }
 
 // ============================================================
@@ -1340,10 +1529,9 @@ function submitSurveyAndComplete() {
 // GOOGLE SHEETS INTEGRATION
 // ============================================================
 async function sendDataToSheets(event) {
-  if (GAS_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') return;
+  if (!GAS_URL || GAS_URL.includes('YOUR_')) return;
   const payload = {
     event,
-    timestamp: new Date().toISOString(),
     name: state.name,
     email: state.email,
     startTime: state.startTime,
@@ -1364,10 +1552,21 @@ async function sendDataToSheets(event) {
       body: JSON.stringify(payload)
     });
   } catch(e) {
-    console.warn('資料傳送失敗，請確認 GAS_URL 設定：', e);
+    console.warn('資料傳送失敗：', e);
   } finally {
     document.getElementById('loadingOverlay').style.display = 'none';
   }
+}
+
+// GAS Action call (needs to read response — uses text/plain to avoid preflight)
+async function callGASAction(action, payload) {
+  const response = await fetch(GAS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+    body: JSON.stringify({ action, ...payload })
+  });
+  if (!response.ok) throw new Error(`伺服器回應錯誤 (${response.status})`);
+  return response.json();
 }
 
 function showToast(msg) {
