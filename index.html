@@ -490,6 +490,14 @@
     backdrop-filter: blur(4px);
   }
 
+  .module-illus-banner {
+    display: flex; align-items: center; gap: 20px;
+    background: var(--primary-bg); border: 1px solid var(--green-200);
+    border-radius: var(--radius); padding: 20px 24px; margin-bottom: 20px;
+  }
+  .module-illus-banner p { font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.7; }
+  .module-illus-banner svg { flex-shrink: 0; }
+
   @media (max-width: 480px) {
     .container { padding: 20px 12px 72px; }
     .card { padding: 20px 16px; }
@@ -521,14 +529,49 @@
       <div class="hero-icon"></div>
       <div class="welcome-pill"><span class="welcome-pill-dot"></span>青銀共融</div>
       <h2>歡迎加入真人圖書館</h2>
-      <p>跨世代對話志工訓練課程</p>
+      <p>跨世代對話訓練課程</p>
+      <svg width="260" height="108" viewBox="0 0 260 108" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:22px auto 0;position:relative;z-index:1;" aria-hidden="true">
+        <!-- 長者（左） -->
+        <circle cx="58" cy="36" r="10" fill="rgba(255,255,255,0.78)"/>
+        <circle cx="70" cy="29" r="10" fill="rgba(255,255,255,0.85)"/>
+        <circle cx="82" cy="36" r="10" fill="rgba(255,255,255,0.78)"/>
+        <circle cx="70" cy="48" r="17" fill="rgba(255,255,255,0.88)"/>
+        <circle cx="64" cy="47" r="2" fill="rgba(20,80,68,0.4)"/>
+        <circle cx="76" cy="47" r="2" fill="rgba(20,80,68,0.4)"/>
+        <path d="M65 53 Q70 57 75 53" stroke="rgba(20,80,68,0.4)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <rect x="56" y="67" width="28" height="40" rx="10" fill="rgba(255,255,255,0.58)"/>
+        <!-- 年輕人（右） -->
+        <circle cx="190" cy="48" r="17" fill="rgba(255,255,255,0.88)"/>
+        <path d="M174 47 Q174 26 190 26 Q206 26 206 47" fill="rgba(25,44,40,0.68)"/>
+        <circle cx="184" cy="49" r="2" fill="rgba(20,80,68,0.4)"/>
+        <circle cx="196" cy="49" r="2" fill="rgba(20,80,68,0.4)"/>
+        <path d="M185 55 Q190 59 195 55" stroke="rgba(20,80,68,0.4)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <rect x="176" y="67" width="28" height="40" rx="10" fill="rgba(116,196,179,0.48)"/>
+        <!-- 對話泡泡（左，長者說） -->
+        <rect x="100" y="20" width="56" height="30" rx="9" fill="rgba(255,255,255,0.15)"/>
+        <path d="M102 50 L93 60 L113 50Z" fill="rgba(255,255,255,0.15)"/>
+        <circle cx="114" cy="35" r="3.5" fill="rgba(255,255,255,0.58)"/>
+        <circle cx="124" cy="35" r="3.5" fill="rgba(255,255,255,0.58)"/>
+        <circle cx="134" cy="35" r="3.5" fill="rgba(255,255,255,0.58)"/>
+        <!-- 對話泡泡（右，年輕人說） -->
+        <rect x="108" y="62" width="50" height="28" rx="9" fill="rgba(116,196,179,0.2)"/>
+        <path d="M157 72 L166 64 L157 82Z" fill="rgba(116,196,179,0.2)"/>
+        <circle cx="119" cy="76" r="3" fill="rgba(255,255,255,0.48)"/>
+        <circle cx="129" cy="76" r="3" fill="rgba(255,255,255,0.48)"/>
+        <circle cx="139" cy="76" r="3" fill="rgba(255,255,255,0.48)"/>
+        <!-- 裝飾點 -->
+        <circle cx="16" cy="18" r="4.5" fill="rgba(255,255,255,0.14)"/>
+        <circle cx="244" cy="88" r="5.5" fill="rgba(255,255,255,0.1)"/>
+        <circle cx="250" cy="12" r="3" fill="rgba(255,255,255,0.15)"/>
+        <circle cx="12" cy="90" r="3" fill="rgba(255,255,255,0.09)"/>
+      </svg>
     </div>
     <div class="card">
       <h3>課程說明</h3>
-      <p>在這個訓練課程中，你將學習如何成為一位優秀的對話引導者，協助大學生與長者建立真誠、有意義的對話連結。</p>
+      <p>在這個訓練課程中，你將學習如何成為一位聆聽與支持者，協助大學生與長者建立真誠、有意義的對話連結。</p>
       <ul class="steps-list">
         <li><div class="step-info"><strong>填寫基本資料</strong><span>姓名與電子郵件，用於記錄學習歷程</span></div></li>
-        <li><div class="step-info"><strong>完成三個訓練模組</strong><span>積極傾聽 · 同理心 · 跨世代溝通</span></div></li>
+        <li><div class="step-info"><strong>完成三個訓練單元</strong><span>積極傾聽 · 同理心 · 跨世代溝通</span></div></li>
         <li><div class="step-info"><strong>AI 個人化情境對話練習</strong><span>依你的設定生成專屬情境，可選擇或自行輸入回應</span></div></li>
         <li><div class="step-info"><strong>完成最終考核</strong><span>選擇題測驗，60 分以上通過</span></div></li>
         <li><div class="step-info"><strong>填寫後測問卷</strong><span>幫助研究團隊了解訓練成效</span></div></li>
@@ -538,7 +581,7 @@
       <div class="notice-row">
         <div class="notice-item">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          預計完成時間：<strong>40–60 分鐘</strong>
+          預計完成時間：<strong>30–60 分鐘</strong>
         </div>
         <div class="notice-item">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
@@ -569,22 +612,40 @@
         <div class="hint">此 Email 將用於配對你的前後測資料，請確保與報名時填寫的相同</div>
         <div class="form-error" id="errEmail">請輸入有效的 Email 地址</div>
       </div>
-      <button class="btn btn-primary" onclick="submitInfo()">確認，開始第一個模組</button>
+      <button class="btn btn-primary" onclick="submitInfo()">確認，開始第一個單元</button>
     </div>
   </div>
 
   <!-- ===== SCREEN 2: MODULE 1 — 積極傾聽 ===== -->
   <div class="screen" id="screen-m1-content">
     <div class="module-tabs" id="moduleTabs1">
-      <div class="module-tab active">模組一</div>
-      <div class="module-tab">模組二</div>
-      <div class="module-tab">模組三</div>
+      <div class="module-tab active">積極傾聽</div>
+      <div class="module-tab">同理心</div>
+      <div class="module-tab">跨世代溝通</div>
     </div>
     <div class="section-title">
       <div class="icon-circle">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 016 0v6a3 3 0 01-3 3z"/></svg>
       </div>
       <div><h2>積極傾聽</h2><p>Active Listening</p></div>
+    </div>
+    <div class="module-illus-banner">
+      <svg width="90" height="68" viewBox="0 0 90 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- 傾聽者人物 -->
+        <circle cx="22" cy="19" r="12" fill="#C4E8E3"/>
+        <path d="M11 18 Q11 5 22 5 Q33 5 33 18" fill="#1B5E50" opacity="0.6"/>
+        <rect x="12" y="33" width="20" height="28" rx="8" fill="#C4E8E3"/>
+        <!-- 耳朵標記 -->
+        <circle cx="34" cy="19" r="5" fill="#74C4B3"/>
+        <!-- 聲波 -->
+        <path d="M44 26 Q54 19 44 12" stroke="#2E7D6E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M50 29 Q64 19 50 9" stroke="#2E7D6E" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.65"/>
+        <path d="M56 32 Q74 19 56 6" stroke="#2E7D6E" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.38"/>
+        <!-- 說話者（右） -->
+        <circle cx="80" cy="19" r="10" fill="#E4F4F1"/>
+        <rect x="72" y="31" width="16" height="22" rx="7" fill="#E4F4F1"/>
+      </svg>
+      <p>積極傾聽不只是「聽見」，而是全身心投入，讓對方感受到被重視與被理解。</p>
     </div>
     <div id="m1-slides"></div>
     <div class="slide-nav">
@@ -600,7 +661,7 @@
       <div class="icon-circle">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
       </div>
-      <div><h2>情境對話練習</h2><p>模組一：積極傾聽</p></div>
+      <div><h2>情境對話練習</h2><p>積極傾聽</p></div>
     </div>
 
     <!-- Phase 1: Setup -->
@@ -609,11 +670,12 @@
         <h3>設定你的練習情境</h3>
         <p style="color:var(--text-muted);font-size:13px;margin-bottom:20px;">AI 將根據你的選擇，生成一個專屬的跨世代對話情境。</p>
         <div class="form-group">
-          <label>今天對話的長者有哪些特質？</label>
+          <label>你希望現在跟你對話的長者有哪些特質？</label>
           <div class="elder-type-grid" id="m1-elder-type"></div>
+          <input type="text" id="m1-custom-traits" placeholder="或自行填寫特質，可填多個，以逗號分隔（例：喜歡種花、說話溫和）" style="margin-top:10px;">
         </div>
         <div class="form-group" style="margin-top:4px;">
-          <label>這個模組你最想練習什麼？<span style="color:var(--text-muted);font-weight:400;"> 選填</span></label>
+          <label>關於積極傾聽，你最想練習什麼？<span style="color:var(--text-muted);font-weight:400;"> 選填</span></label>
           <input type="text" id="m1-practice-focus" placeholder="例：不知道怎麼開口提問、容易分心">
         </div>
         <button class="btn btn-primary" onclick="startAIScenario('m1')">生成個人化情境</button>
@@ -657,27 +719,45 @@
       <div class="icon-circle">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
       </div>
-      <div><h2>模組一小測驗</h2><p>積極傾聽 — 共 3 題</p></div>
+      <div><h2>積極傾聽小測驗</h2><p>積極傾聽 — 共 3 題</p></div>
     </div>
     <div id="m1-quiz-container"></div>
     <div id="m1-quiz-result" style="display:none;"></div>
     <div id="m1-quiz-next" style="display:none; margin-top:8px;">
-      <button class="btn btn-primary" onclick="goTo('screen-m2-content')">進入下一模組</button>
+      <button class="btn btn-primary" onclick="goTo('screen-m2-content')">進入下一單元</button>
     </div>
   </div>
 
   <!-- ===== MODULE 2 — 同理心 ===== -->
   <div class="screen" id="screen-m2-content">
     <div class="module-tabs" id="moduleTabs2">
-      <div class="module-tab done">模組一 ✓</div>
-      <div class="module-tab active">模組二</div>
-      <div class="module-tab">模組三</div>
+      <div class="module-tab done">積極傾聽 ✓</div>
+      <div class="module-tab active">同理心</div>
+      <div class="module-tab">跨世代溝通</div>
     </div>
     <div class="section-title">
       <div class="icon-circle">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
       </div>
       <div><h2>同理心</h2><p>Empathy</p></div>
+    </div>
+    <div class="module-illus-banner">
+      <svg width="90" height="68" viewBox="0 0 90 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- 左側人物 -->
+        <circle cx="18" cy="19" r="12" fill="#C4E8E3"/>
+        <path d="M7 18 Q7 5 18 5 Q29 5 29 18" fill="#1B5E50" opacity="0.6"/>
+        <rect x="8" y="33" width="20" height="28" rx="8" fill="#C4E8E3"/>
+        <!-- 右側人物 -->
+        <circle cx="72" cy="19" r="12" fill="#E4F4F1"/>
+        <path d="M61 18 Q61 5 72 5 Q83 5 83 18" fill="#2E7D6E" opacity="0.5"/>
+        <rect x="62" y="33" width="20" height="28" rx="8" fill="#E4F4F1"/>
+        <!-- 中間愛心 -->
+        <path d="M45 30 C45 26 40 22 36 26 C32 30 45 42 45 42 C45 42 58 30 54 26 C50 22 45 26 45 30Z" fill="#74C4B3" opacity="0.7"/>
+        <!-- 連結線 -->
+        <path d="M29 24 Q37 24 36 26" stroke="#74C4B3" stroke-width="1.5" fill="none"/>
+        <path d="M61 24 Q53 24 54 26" stroke="#74C4B3" stroke-width="1.5" fill="none"/>
+      </svg>
+      <p>同理心是設身處地理解他人感受，讓對方感覺「你真的懂我在說什麼」。</p>
     </div>
     <div id="m2-slides"></div>
     <div class="slide-nav">
@@ -693,7 +773,7 @@
       <div class="icon-circle">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
       </div>
-      <div><h2>情境對話練習</h2><p>模組二：同理心</p></div>
+      <div><h2>情境對話練習</h2><p>同理心</p></div>
     </div>
 
     <div id="m2-setup-phase">
@@ -701,11 +781,12 @@
         <h3>設定你的練習情境</h3>
         <p style="color:var(--text-muted);font-size:13px;margin-bottom:20px;">AI 將根據你的選擇，生成一個專屬的跨世代對話情境。</p>
         <div class="form-group">
-          <label>今天對話的長者有哪些特質？</label>
+          <label>你希望現在跟你對話的長者有哪些特質？</label>
           <div class="elder-type-grid" id="m2-elder-type"></div>
+          <input type="text" id="m2-custom-traits" placeholder="或自行填寫特質，可填多個，以逗號分隔（例：喜歡種花、說話溫和）" style="margin-top:10px;">
         </div>
         <div class="form-group" style="margin-top:4px;">
-          <label>這個模組你最想練習什麼？<span style="color:var(--text-muted);font-weight:400;"> 選填</span></label>
+          <label>關於同理心，你最想練習什麼？<span style="color:var(--text-muted);font-weight:400;"> 選填</span></label>
           <input type="text" id="m2-practice-focus" placeholder="例：不知道怎麼回應傷心情緒、怕說錯話">
         </div>
         <button class="btn btn-primary" onclick="startAIScenario('m2')">生成個人化情境</button>
@@ -746,27 +827,50 @@
       <div class="icon-circle">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
       </div>
-      <div><h2>模組二小測驗</h2><p>同理心 — 共 3 題</p></div>
+      <div><h2>同理心小測驗</h2><p>同理心 — 共 3 題</p></div>
     </div>
     <div id="m2-quiz-container"></div>
     <div id="m2-quiz-result" style="display:none;"></div>
     <div id="m2-quiz-next" style="display:none; margin-top:8px;">
-      <button class="btn btn-primary" onclick="goTo('screen-m3-content')">進入下一模組</button>
+      <button class="btn btn-primary" onclick="goTo('screen-m3-content')">進入下一單元</button>
     </div>
   </div>
 
   <!-- ===== MODULE 3 — 跨世代溝通 ===== -->
   <div class="screen" id="screen-m3-content">
     <div class="module-tabs" id="moduleTabs3">
-      <div class="module-tab done">模組一 ✓</div>
-      <div class="module-tab done">模組二 ✓</div>
-      <div class="module-tab active">模組三</div>
+      <div class="module-tab done">積極傾聽 ✓</div>
+      <div class="module-tab done">同理心 ✓</div>
+      <div class="module-tab active">跨世代溝通</div>
     </div>
     <div class="section-title">
       <div class="icon-circle">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
       </div>
       <div><h2>跨世代溝通</h2><p>Intergenerational Communication</p></div>
+    </div>
+    <div class="module-illus-banner">
+      <svg width="90" height="68" viewBox="0 0 90 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- 長者（左，較大） -->
+        <circle cx="14" cy="18" r="9" fill="#C4E8E3"/>
+        <circle cx="8" cy="14" r="6" fill="rgba(255,255,255,0.9)"/>
+        <circle cx="14" cy="11" r="6" fill="rgba(255,255,255,0.9)"/>
+        <circle cx="20" cy="14" r="6" fill="rgba(255,255,255,0.9)"/>
+        <circle cx="14" cy="18" r="9" fill="#C4E8E3"/>
+        <rect x="7" y="29" width="14" height="22" rx="6" fill="#C4E8E3"/>
+        <!-- 年輕人（右，較小） -->
+        <circle cx="76" cy="21" r="8" fill="#E4F4F1"/>
+        <path d="M68 21 Q68 11 76 11 Q84 11 84 21" fill="#1B5E50" opacity="0.55"/>
+        <rect x="69" y="31" width="14" height="20" rx="6" fill="#E4F4F1"/>
+        <!-- 橋樑/弧線連接 -->
+        <path d="M22 28 Q45 8 68 28" stroke="#2E7D6E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M22 33 Q45 15 68 33" stroke="#74C4B3" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.55"/>
+        <!-- 橋墩點 -->
+        <circle cx="45" cy="13" r="3.5" fill="#74C4B3"/>
+        <circle cx="30" cy="22" r="2.5" fill="#C4E8E3"/>
+        <circle cx="60" cy="22" r="2.5" fill="#C4E8E3"/>
+      </svg>
+      <p>跨世代溝通的關鍵，是以好奇心取代評判，在差異中找到彼此共鳴的橋樑。</p>
     </div>
     <div id="m3-slides"></div>
     <div class="slide-nav">
@@ -782,7 +886,7 @@
       <div class="icon-circle">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
       </div>
-      <div><h2>情境對話練習</h2><p>模組三：跨世代溝通</p></div>
+      <div><h2>情境對話練習</h2><p>跨世代溝通</p></div>
     </div>
 
     <div id="m3-setup-phase">
@@ -790,11 +894,12 @@
         <h3>設定你的練習情境</h3>
         <p style="color:var(--text-muted);font-size:13px;margin-bottom:20px;">AI 將根據你的選擇，生成一個專屬的跨世代對話情境。</p>
         <div class="form-group">
-          <label>今天對話的長者有哪些特質？</label>
+          <label>你希望現在跟你對話的長者有哪些特質？</label>
           <div class="elder-type-grid" id="m3-elder-type"></div>
+          <input type="text" id="m3-custom-traits" placeholder="或自行填寫特質，可填多個，以逗號分隔（例：喜歡種花、說話溫和）" style="margin-top:10px;">
         </div>
         <div class="form-group" style="margin-top:4px;">
-          <label>這個模組你最想練習什麼？<span style="color:var(--text-muted);font-weight:400;"> 選填</span></label>
+          <label>關於跨世代溝通，你最想練習什麼？<span style="color:var(--text-muted);font-weight:400;"> 選填</span></label>
           <input type="text" id="m3-practice-focus" placeholder="例：遇到觀念差異不知如何回應">
         </div>
         <button class="btn btn-primary" onclick="startAIScenario('m3')">生成個人化情境</button>
@@ -835,7 +940,7 @@
       <div class="icon-circle">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
       </div>
-      <div><h2>模組三小測驗</h2><p>跨世代溝通 — 共 3 題</p></div>
+      <div><h2>跨世代溝通小測驗</h2><p>跨世代溝通 — 共 3 題</p></div>
     </div>
     <div id="m3-quiz-container"></div>
     <div id="m3-quiz-result" style="display:none;"></div>
@@ -853,7 +958,7 @@
       <div><h2>最終考核</h2><p>綜合測驗 — 共 10 題，60 分以上通過</p></div>
     </div>
     <div class="card card-accent">
-      <p>此考核將測驗你在三個模組中的學習成果，60 分以上即可通過。請仔細閱讀每一題後再作答。</p>
+      <p>此考核將測驗你在三個訓練單元中的學習成果，60 分以上即可通過。請仔細閱讀每一題後再作答。</p>
     </div>
     <div id="final-quiz-container"></div>
     <div id="final-quiz-result" style="display:none;"></div>
@@ -888,15 +993,36 @@
   <!-- ===== COMPLETION ===== -->
   <div class="screen" id="screen-complete">
     <div class="completion-hero">
+      <svg width="100%" height="100%" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;pointer-events:none;opacity:0.55;" aria-hidden="true">
+        <!-- 四角星芒 -->
+        <path d="M60 30 L63 42 L75 45 L63 48 L60 60 L57 48 L45 45 L57 42Z" fill="rgba(255,255,255,0.75)"/>
+        <path d="M340 25 L342 34 L351 36 L342 38 L340 47 L338 38 L329 36 L338 34Z" fill="rgba(255,255,255,0.65)"/>
+        <path d="M22 130 L24 138 L32 140 L24 142 L22 150 L20 142 L12 140 L20 138Z" fill="rgba(255,255,255,0.5)"/>
+        <path d="M375 120 L377 127 L384 129 L377 131 L375 138 L373 131 L366 129 L373 127Z" fill="rgba(255,255,255,0.55)"/>
+        <path d="M90 160 L91.5 166 L98 167.5 L91.5 169 L90 175 L88.5 169 L82 167.5 L88.5 166Z" fill="rgba(255,255,255,0.4)"/>
+        <path d="M310 155 L311.5 161 L318 162.5 L311.5 164 L310 170 L308.5 164 L302 162.5 L308.5 161Z" fill="rgba(255,255,255,0.45)"/>
+        <!-- 小圓點 -->
+        <circle cx="130" cy="22" r="4" fill="rgba(255,255,255,0.35)"/>
+        <circle cx="270" cy="18" r="5" fill="rgba(255,255,255,0.28)"/>
+        <circle cx="38" cy="82" r="3.5" fill="rgba(255,255,255,0.3)"/>
+        <circle cx="362" cy="75" r="4" fill="rgba(255,255,255,0.28)"/>
+        <circle cx="155" cy="175" r="3" fill="rgba(255,255,255,0.25)"/>
+        <circle cx="245" cy="178" r="4" fill="rgba(255,255,255,0.25)"/>
+        <!-- 小線條 -->
+        <line x1="180" y1="16" x2="180" y2="26" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="175" y1="21" x2="185" y2="21" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="220" y1="16" x2="220" y2="26" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="215" y1="21" x2="225" y2="21" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
       <div class="done-icon"></div>
       <div class="completion-mark">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
       </div>
       <h2>訓練完成</h2>
-      <p>恭喜你完成真人圖書館志工訓練課程</p>
+      <p>恭喜你完成真人圖書館訓練課程</p>
       <div class="stat-grid" id="completionStats">
         <div class="stat-cell"><div class="stat-num" id="statScore">-</div><div class="stat-name">最終考核</div></div>
-        <div class="stat-cell"><div class="stat-num">3</div><div class="stat-name">完成模組</div></div>
+        <div class="stat-cell"><div class="stat-num">3</div><div class="stat-name">完成單元</div></div>
         <div class="stat-cell"><div class="stat-num">3</div><div class="stat-name">情境練習</div></div>
       </div>
     </div>
@@ -1178,13 +1304,13 @@ const FINAL_QUIZ = [
   },
   {
     q: '與長者對話時，最不適當的行為是？',
-    options: ['保持眼神接觸', '在對方說話時查看手機', '偶爾用簡短的話表示自己在聽', '使用開放式問題'],
-    answer: 1
+    options: ['在對方說話時查看手機', '保持眼神接觸', '偶爾用簡短的話表示自己在聽', '使用開放式問題'],
+    answer: 0
   },
   {
     q: '同理心回應的核心是？',
-    options: ['給予對方具體的建議解決問題', '辨識並反映對方的情緒感受', '分享自己類似的經歷讓對方不孤單', '讓對方知道情況其實沒那麼糟'],
-    answer: 1
+    options: ['給予對方具體的建議解決問題', '分享自己類似的經歷讓對方不孤單', '辨識並反映對方的情緒感受', '讓對方知道情況其實沒那麼糟'],
+    answer: 2
   },
   {
     q: '長者說：「以前鄰居都互相幫忙，現在大家都關著門，不知道隔壁住的是誰。」你聽到的情緒主要是？',
@@ -1193,28 +1319,28 @@ const FINAL_QUIZ = [
   },
   {
     q: '以下哪個是跨世代溝通最重要的核心態度？',
-    options: ['以同情的眼光看待長者的過時觀念', '以好奇心和尊重取代評判', '保持禮貌但不必真正投入', '避免表達自己的觀點'],
-    answer: 1
+    options: ['以同情的眼光看待長者的過時觀念', '保持禮貌但不必真正投入', '避免表達自己的觀點', '以好奇心和尊重取代評判'],
+    answer: 3
   },
   {
     q: '當長者開始說教或批評現代年輕人時，最好的回應策略是？',
-    options: ['輕聲解釋現代生活的不同', '先接納，再用問題把焦點引回長者自己的故事', '表示同意讓對方停止說教', '打斷並改變話題'],
-    answer: 1
+    options: ['先接納，再用問題把焦點引回長者自己的故事', '輕聲解釋現代生活的不同', '表示同意讓對方停止說教', '打斷並改變話題'],
+    answer: 0
   },
   {
     q: '「積極傾聽」與「被動傾聽」的最大差異是？',
-    options: ['積極傾聽需要做筆記', '積極傾聽是全身心投入，讓對方感受到被重視', '積極傾聽只適用於專業諮商師', '積極傾聽要求完全不發言'],
-    answer: 1
-  },
-  {
-    q: '在真人圖書館中，志工最主要的角色是？',
-    options: ['提供正確的人生建議', '記錄長者的生命故事做為研究資料', '引導有意義的對話，讓雙方都感到被理解', '代表年輕世代向長者解釋現代生活'],
+    options: ['積極傾聽需要做筆記', '積極傾聽只適用於專業諮商師', '積極傾聽是全身心投入，讓對方感受到被重視', '積極傾聽要求完全不發言'],
     answer: 2
   },
   {
-    q: '找到跨世代共同語言的最有效方式是？',
-    options: ['談論雙方都熟悉的科技話題', '從普世情感（如愛、努力、失去）切入', '避免談論差異太大的主題', '讓長者主導所有話題'],
+    q: '在真人圖書館中，你最主要的角色是？',
+    options: ['提供正確的人生建議', '引導有意義的對話，讓雙方都感到被理解', '記錄長者的生命故事做為研究資料', '代表年輕世代向長者解釋現代生活'],
     answer: 1
+  },
+  {
+    q: '找到跨世代共同語言的最有效方式是？',
+    options: ['談論雙方都熟悉的科技話題', '避免談論差異太大的主題', '讓長者主導所有話題', '從普世情感（如愛、努力、失去）切入'],
+    answer: 3
   },
   {
     q: '以下哪個回應最能展現積極傾聽、同理心和跨世代溝通的綜合運用？',
@@ -1255,7 +1381,7 @@ function updateProgress() {
   const idx = SCREENS.indexOf(currentScreen);
   const pct = Math.round((idx / (SCREENS.length - 1)) * 100);
   document.getElementById('globalProgress').style.width = pct + '%';
-  const labels = ['準備開始','填寫資料','模組一：教材','模組一：情境練習','模組一：小測驗','模組二：教材','模組二：情境練習','模組二：小測驗','模組三：教材','模組三：情境練習','模組三：小測驗','最終考核','後測問卷','課程完成'];
+  const labels = ['準備開始','填寫資料','積極傾聽：教材','積極傾聽：情境練習','積極傾聽：小測驗','同理心：教材','同理心：情境練習','同理心：小測驗','跨世代溝通：教材','跨世代溝通：情境練習','跨世代溝通：小測驗','最終考核','後測問卷','課程完成'];
   document.getElementById('progressLabel').textContent = labels[idx] || '';
 }
 
@@ -1338,9 +1464,10 @@ function selectElderType(m, idx) {
 
 async function startAIScenario(m) {
   const selected = document.querySelector(`#${m}-elder-type .elder-type-btn.selected`);
-  if (!selected) { showToast('請先選擇長者特質'); return; }
+  const customTraits = document.getElementById(`${m}-custom-traits`).value.trim();
+  if (!selected && !customTraits) { showToast('請先選擇或填寫長者特質'); return; }
 
-  const elderType = selected.dataset.value;
+  const elderType = [selected ? selected.dataset.value : '', customTraits].filter(Boolean).join('；');
   const practiceContext = document.getElementById(`${m}-practice-focus`).value.trim();
 
   document.getElementById(`${m}-setup-phase`).style.display = 'none';
@@ -1611,6 +1738,8 @@ function showFinalQuizResult() {
   if (pass) {
     document.getElementById('final-quiz-next').style.display = 'block';
     sendDataToSheets('quiz_complete');
+  } else {
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 }
 
@@ -1619,7 +1748,8 @@ function retryFinalQuiz() {
   document.getElementById('final-quiz-result').style.display = 'none';
   document.getElementById('final-quiz-next').style.display = 'none';
   renderFinalQuiz();
-  document.getElementById('screen-final-quiz').scrollIntoView({ behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast('試卷已重新出題，加油！');
 }
 
 // ============================================================
